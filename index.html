@@ -426,6 +426,20 @@ body::before{display:block;content:"";position:fixed;inset:0;z-index:-1;pointer-
 .play-wrap{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:start}
 .pg-board-box{position:relative;width:100%;max-width:560px;margin-inline:auto}
 .pg-board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1/1;width:100%;border:6px solid var(--c1);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 var(--c1);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+
+/* his portrait beside every section: one frame, varied crops */
+.sec-head{display:flow-root}
+.sec-face{float:inline-end;width:168px;margin:0 0 18px 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0b0b0e;aspect-ratio:var(--ar,4 / 5)}
+html[data-theme="light"] .sec-face{background:#f2f2f4}
+.sec-face img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--o,50% 30%)}
+.sec-face--a{--ar:4 / 5;--z:1.14;--o:50% 10%}
+.sec-face--b{--ar:1 / 1;--z:1.05;--o:50% 18%}
+.sec-face--c{--ar:4 / 5;--z:1.1;--o:50% 20%}
+.sec-face--d{--ar:1 / 1;--z:1.18;--o:50% 6%}
+.sec-face--e{--ar:3 / 4;--z:1.02;--o:50% 10%}
+.sec-face--f{--ar:1 / 1;--z:1.3;--o:50% 34%}
+.sec-face--g{--ar:4 / 5;--z:1.1;--o:50% 14%}
+@media(max-width:760px){.sec-face{width:96px;margin:0 0 12px 14px;border-radius:12px}}
 .pg-sq{position:relative;display:flex;align-items:center;justify-content:center;background:#F1E4D6;cursor:pointer;font-size:clamp(26px,8.2vw,56px);line-height:1;-webkit-tap-highlight-color:transparent}
 .pg-sq.d{background:#B5586A}
 .pg-sq.last::before{content:"";position:absolute;inset:0;background:rgba(255,214,102,.5)}
@@ -828,9 +842,9 @@ html[data-theme="light"] .roles span,html[data-theme="light"] .cgroup .cg-t{colo
   <main>
     <section class="section" id="about">
       <div class="container">
-        <p class="eyebrow" data-en="About">نبذة شخصية</p>
+        <div class="sec-head"><figure class="sec-face sec-face--a"><picture><source type="image/webp" srcset="img/portrait-480.webp 480w, img/portrait-800.webp 800w" sizes="(min-width:1000px) 168px, 96px"><img src="img/portrait-480.jpg" srcset="img/portrait-480.jpg 480w, img/portrait-800.jpg 800w" sizes="(min-width:1000px) 168px, 96px" width="480" height="715" alt="عبدالهادي محمود" data-en-alt="Abdalhady Mahmoud" loading="lazy" decoding="async"></picture></figure><p class="eyebrow" data-en="About">نبذة شخصية</p>
         <h2 class="section-heading" data-en="About">عنّي</h2>
-        <p class="section-lead" data-en="I like turning curiosity and ideas into working things.">أحب أن أحوّل الفضول والأفكار إلى تجارب عملية.</p>
+        <p class="section-lead" data-en="I like turning curiosity and ideas into working things.">أحب أن أحوّل الفضول والأفكار إلى تجارب عملية.</p></div>
         <div class="about-layout">
           <article class="panel">
             <p class="id-line" lang="en" dir="ltr"><b>Abdalhady Mahmoud Khafaga</b> · <span lang="ar">عبد الهادي محمود خفاجي</span></p>
@@ -853,9 +867,9 @@ html[data-theme="light"] .roles span,html[data-theme="light"] .cgroup .cg-t{colo
 
     <section class="section" id="skills">
       <div class="container">
-        <p class="eyebrow" data-en="What I use">ما أستخدمه</p>
+        <div class="sec-head"><figure class="sec-face sec-face--b"><picture><source type="image/webp" srcset="img/portrait-480.webp 480w, img/portrait-800.webp 800w" sizes="(min-width:1000px) 168px, 96px"><img src="img/portrait-480.jpg" srcset="img/portrait-480.jpg 480w, img/portrait-800.jpg 800w" sizes="(min-width:1000px) 168px, 96px" width="480" height="715" alt="عبدالهادي محمود" data-en-alt="Abdalhady Mahmoud" loading="lazy" decoding="async"></picture></figure><p class="eyebrow" data-en="What I use">ما أستخدمه</p>
         <h2 class="section-heading" data-en="Skills">المهارات</h2>
-        <p class="section-lead" data-en="Technologies and tools I use on my coding journey.">تقنيات وأدوات أستكشفها وأستخدمها في رحلتي البرمجية.</p>
+        <p class="section-lead" data-en="Technologies and tools I use on my coding journey.">تقنيات وأدوات أستكشفها وأستخدمها في رحلتي البرمجية.</p></div>
         <div class="card-grid">
           <article class="card">
             <h3 data-en="Web development">تطوير الويب</h3>
@@ -877,9 +891,9 @@ html[data-theme="light"] .roles span,html[data-theme="light"] .cgroup .cg-t{colo
 
     <section class="section" id="projects">
       <div class="container">
-        <p class="eyebrow" data-en="Published work">أعمال منشورة</p>
+        <div class="sec-head"><figure class="sec-face sec-face--c"><picture><source type="image/webp" srcset="img/portrait-480.webp 480w, img/portrait-800.webp 800w" sizes="(min-width:1000px) 168px, 96px"><img src="img/portrait-480.jpg" srcset="img/portrait-480.jpg 480w, img/portrait-800.jpg 800w" sizes="(min-width:1000px) 168px, 96px" width="480" height="715" alt="عبدالهادي محمود" data-en-alt="Abdalhady Mahmoud" loading="lazy" decoding="async"></picture></figure><p class="eyebrow" data-en="Published work">أعمال منشورة</p>
         <h2 class="section-heading" data-en="Projects">المشاريع</h2>
-        <p class="section-lead" data-en="Real screenshots from three apps that run live in the browser, and the rest of my projects below. Each project sits under one of three themes: learn, focus, live with intent.">لقطات حقيقية من ثلاثة تطبيقات تعمل مباشرة في المتصفح، وباقي مشاريعي في القائمة تحتها. كل مشروع تحت واحد من ثلاثة محاور: أتعلّم، أركّز، أعيش بقصد.</p>
+        <p class="section-lead" data-en="Real screenshots from three apps that run live in the browser, and the rest of my projects below. Each project sits under one of three themes: learn, focus, live with intent.">لقطات حقيقية من ثلاثة تطبيقات تعمل مباشرة في المتصفح، وباقي مشاريعي في القائمة تحتها. كل مشروع تحت واحد من ثلاثة محاور: أتعلّم، أركّز، أعيش بقصد.</p></div>
         <p class="apk-note"><b>عن نسخ الأندرويد:</b> زرار «تحميل APK» بينزّل نسخة أندرويد من التطبيق. النسخة دي مش تطبيق أصلي: هي نفس الموقع جوّه قالب موبايل (WebView)، يعني بتحتاج نت عشان تشتغل. وأول مرة تثبّت، أندرويد هيطلب منك تسمح بالتثبيت من مصدر غير معروف: من إعدادات الموبايل اسمح للمتصفح اللي نزّلت منه.</p>
         <div class="feat-grid">
 <article class="feat feat-a reveal">
@@ -928,17 +942,17 @@ html[data-theme="light"] .roles span,html[data-theme="light"] .cgroup .cg-t{colo
 
     <section class="section" id="certificates" hidden>
       <div class="container">
-        <p class="eyebrow" data-en="Achievements">إنجازات</p>
-        <h2 class="section-heading" data-en="Certificates">الشهادات</h2>
+        <div class="sec-head"><figure class="sec-face sec-face--d"><picture><source type="image/webp" srcset="img/portrait-480.webp 480w, img/portrait-800.webp 800w" sizes="(min-width:1000px) 168px, 96px"><img src="img/portrait-480.jpg" srcset="img/portrait-480.jpg 480w, img/portrait-800.jpg 800w" sizes="(min-width:1000px) 168px, 96px" width="480" height="715" alt="عبدالهادي محمود" data-en-alt="Abdalhady Mahmoud" loading="lazy" decoding="async"></picture></figure><p class="eyebrow" data-en="Achievements">إنجازات</p>
+        <h2 class="section-heading" data-en="Certificates">الشهادات</h2></div>
         <div class="card-grid" id="certs-grid"></div>
       </div>
     </section>
 
     <section class="section" id="services">
       <div class="container">
-        <p class="eyebrow" data-en="How I can help">أقدر أساعدك إزاي؟</p>
+        <div class="sec-head"><figure class="sec-face sec-face--e"><picture><source type="image/webp" srcset="img/portrait-480.webp 480w, img/portrait-800.webp 800w" sizes="(min-width:1000px) 168px, 96px"><img src="img/portrait-480.jpg" srcset="img/portrait-480.jpg 480w, img/portrait-800.jpg 800w" sizes="(min-width:1000px) 168px, 96px" width="480" height="715" alt="عبدالهادي محمود" data-en-alt="Abdalhady Mahmoud" loading="lazy" decoding="async"></picture></figure><p class="eyebrow" data-en="How I can help">أقدر أساعدك إزاي؟</p>
         <h2 class="section-heading" data-en="Services">خدماتي</h2>
-        <p class="section-lead" data-en="I turn your needs into clear, easy-to-use web solutions.">بحوّل اللي محتاجه لحلول ويب واضحة وسهلة الاستخدام.</p>
+        <p class="section-lead" data-en="I turn your needs into clear, easy-to-use web solutions.">بحوّل اللي محتاجه لحلول ويب واضحة وسهلة الاستخدام.</p></div>
         <div class="card-grid">
           <article class="card service-card">
             <h3 data-en="Frontend development">تطوير الواجهات الأمامية</h3>
@@ -966,9 +980,9 @@ html[data-theme="light"] .roles span,html[data-theme="light"] .cgroup .cg-t{colo
 
     <section class="section" id="play">
       <div class="container">
-        <p class="eyebrow" data-en="Challenge the site">تحدَّ الموقع</p>
+        <div class="sec-head"><figure class="sec-face sec-face--f"><picture><source type="image/webp" srcset="img/portrait-480.webp 480w, img/portrait-800.webp 800w" sizes="(min-width:1000px) 168px, 96px"><img src="img/portrait-480.jpg" srcset="img/portrait-480.jpg 480w, img/portrait-800.jpg 800w" sizes="(min-width:1000px) 168px, 96px" width="480" height="715" alt="عبدالهادي محمود" data-en-alt="Abdalhady Mahmoud" loading="lazy" decoding="async"></picture></figure><p class="eyebrow" data-en="Challenge the site">تحدَّ الموقع</p>
         <h2 class="section-heading" data-en="Play chess against the site">العب شطرنج ضدّ الموقع</h2>
-        <p class="section-lead">الخصم هو Stockfish بأقصى قوته، بلا مستوى سهل، والمباراة بخمس دقايق لكل لاعب. لو غلبته وكسبت المباراة تاخد <strong>خصم 25% على خدماتي</strong>. محدّش بيكسبه كتير، بس جرّب.</p>
+        <p class="section-lead">الخصم هو Stockfish بأقصى قوته، بلا مستوى سهل، والمباراة بخمس دقايق لكل لاعب. لو غلبته وكسبت المباراة تاخد <strong>خصم 25% على خدماتي</strong>. محدّش بيكسبه كتير، بس جرّب.</p></div>
         <div class="play-wrap">
           <div class="play-board-col">
             <div class="pg-board-box">
@@ -1003,9 +1017,9 @@ html[data-theme="light"] .roles span,html[data-theme="light"] .cgroup .cg-t{colo
 
     <section class="section" id="contact">
       <div class="container">
-        <p class="eyebrow" data-en="Let us talk">خلّينا نتواصل</p>
+        <div class="sec-head"><figure class="sec-face sec-face--g"><picture><source type="image/webp" srcset="img/portrait-480.webp 480w, img/portrait-800.webp 800w" sizes="(min-width:1000px) 168px, 96px"><img src="img/portrait-480.jpg" srcset="img/portrait-480.jpg 480w, img/portrait-800.jpg 800w" sizes="(min-width:1000px) 168px, 96px" width="480" height="715" alt="عبدالهادي محمود" data-en-alt="Abdalhady Mahmoud" loading="lazy" decoding="async"></picture></figure><p class="eyebrow" data-en="Let us talk">خلّينا نتواصل</p>
         <h2 class="section-heading" data-en="Let us work together">تعالى نشتغل مع بعض</h2>
-        <p class="section-lead" data-en="Got an idea or a project? Send me a message.">عندك فكرة أو مشروع؟ ابعتلي رسالة.</p>
+        <p class="section-lead" data-en="Got an idea or a project? Send me a message.">عندك فكرة أو مشروع؟ ابعتلي رسالة.</p></div>
         <div class="contact-grid">
           <article class="panel">
             <form class="contact-form" id="contact-form" novalidate>
@@ -1124,7 +1138,7 @@ var G={w:{k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265E',p:'\u265F'}};
 var game=null,Chess=null,worker=null,engineReady=null,me='w',sel=null,busy=false,over=true,lastMove=null,legal=[],promoEl=null,searchId=0;
 var CLOCK_MS=300000,clockW=CLOCK_MS,clockB=CLOCK_MS,clockTimer=null,clockLast=0,clockRun=false;
 var FILES='abcdefgh';
-var PIECES={"p": "<circle cx=\"22.5\" cy=\"13.2\" r=\"5.4\"/><path d=\"M19.4 18.2h6.2l1.5 4.2c.7 2 2.2 3.2 3.6 4.7 1.8 1.9 2.6 3.6 2.6 5.6H11.7c0-2 .8-3.7 2.6-5.6 1.4-1.5 2.9-2.7 3.6-4.7z\"/><rect x=\"9\" y=\"35.4\" width=\"27\" height=\"5.6\" rx=\"1.8\"/>", "r": "<path d=\"M12.8 35.4V18.2h19.4v17.2z\"/><path d=\"M11.2 18.2V9.4h4.9v3.4h3.8V9.4h5.2v3.4h3.8V9.4h4.9v8.8z\"/><rect x=\"9\" y=\"35.4\" width=\"27\" height=\"5.6\" rx=\"1.8\"/>", "n": "<path d=\"M11.6 35.4c0-7.6 1.4-12 5.8-16.4 1.9-1.9 1.1-3.7 0-4.7-2.7-.6-5.1.6-6.8 3.1l-2.6-2c1.9-4.7 5.4-7.6 9.9-8.6l.7-4.1 4.3 3.3c9.2 1.5 14.8 8.6 14.8 19 0 4.2.6 7.5 1.6 10.4z\"/><rect x=\"9\" y=\"35.4\" width=\"27\" height=\"5.6\" rx=\"1.8\"/>", "b": "<circle cx=\"22.5\" cy=\"7.9\" r=\"2.7\"/><path d=\"M22.5 10.9c5.7 4.1 8.9 8.8 6.4 13.7-1 1.9-2.9 2.7-2.9 4.6h-7c0-1.9-1.9-2.7-2.9-4.6-2.5-4.9.7-9.6 6.4-13.7z\"/><rect x=\"13.6\" y=\"29.4\" width=\"17.8\" height=\"4.2\" rx=\"1.6\"/><rect x=\"9\" y=\"35.4\" width=\"27\" height=\"5.6\" rx=\"1.8\"/>", "q": "<path d=\"M10.6 35.4V19.6l6.1 6.2 1.9-10.6 3.9 9 3.9-9 1.9 10.6 6.1-6.2v15.8z\"/><circle cx=\"10.6\" cy=\"18.4\" r=\"2.3\"/><circle cx=\"16.7\" cy=\"13.9\" r=\"2.3\"/><circle cx=\"22.5\" cy=\"12.1\" r=\"2.3\"/><circle cx=\"28.3\" cy=\"13.9\" r=\"2.3\"/><circle cx=\"34.4\" cy=\"18.4\" r=\"2.3\"/><rect x=\"12.2\" y=\"32.2\" width=\"20.6\" height=\"3.2\" rx=\"1.4\"/><rect x=\"9\" y=\"35.4\" width=\"27\" height=\"5.6\" rx=\"1.8\"/>", "k": "<path d=\"M11.4 35.4V20.6l5.9 5.4 2-11.2 3.2-3.4 3.2 3.4 2 11.2 5.9-5.4v14.8z\"/><circle cx=\"12.9\" cy=\"19.6\" r=\"2.2\"/><circle cx=\"19.3\" cy=\"14.8\" r=\"2.2\"/><circle cx=\"22.5\" cy=\"6.9\" r=\"2.5\"/><circle cx=\"25.7\" cy=\"14.8\" r=\"2.2\"/><circle cx=\"32.1\" cy=\"19.6\" r=\"2.2\"/><rect x=\"12.2\" y=\"32.2\" width=\"20.6\" height=\"3.2\" rx=\"1.4\"/><rect x=\"9\" y=\"35.4\" width=\"27\" height=\"5.6\" rx=\"1.8\"/>"};
+var PIECES={"p": "<g transform=\"translate(22.5 23) scale(1.15) translate(-22.5 -23)\"><circle cx=\"22.5\" cy=\"14.8\" r=\"5.2\"/><path d=\"M17.9 20.4h9.2l-1.1 3.4h-7z\"/><path d=\"M19.4 23.8c-1.8 3.2-4 5.4-5.4 7.4-1 1.4-1.4 2.6-1.4 4h19.8c0-1.4-.4-2.6-1.4-4-1.4-2-3.6-4.2-5.4-7.4z\"/><path d=\"M10.6 40.5h23.8c1 0 1.8-.8 1.8-1.8v-1.2c0-1-.8-1.8-1.8-1.8H10.6c-1 0-1.8.8-1.8 1.8v1.2c0 1 .8 1.8 1.8 1.8z\"/></g>", "r": "<g transform=\"translate(22.5 23) scale(1.15) translate(-22.5 -23)\"><path d=\"M11.6 9.8h4.2v3.6h4.2V9.8h5v3.6h4.2V9.8h4.2v8.6H11.6z\"/><rect x=\"11.6\" y=\"18.4\" width=\"22.8\" height=\"3.2\" rx=\"1.1\"/><path d=\"M13.2 21.6h19.6l-1.3 13.6H14.5z\"/><path class=\"l\" d=\"M13.6 32h18.8\"/><path d=\"M10.6 40.5h23.8c1 0 1.8-.8 1.8-1.8v-1.2c0-1-.8-1.8-1.8-1.8H10.6c-1 0-1.8.8-1.8 1.8v1.2c0 1 .8 1.8 1.8 1.8z\"/></g>", "n": "<g transform=\"translate(22.5 23) scale(1.15) translate(-22.5 -23)\"><path d=\"M13.6 35.2c0-5.2 1.3-8.8 3.9-11.6 1.3-1.4 2.4-2.4 2.8-3.6.4-1 .1-2.1-.7-2.9-1.5.3-2.8 1-3.9 1.9l-2.5-1.7c1.1-2.5 2.8-4.2 5.1-5l1.4-4.1 2 1.7 1.8-4.8 2.7 4.6c6.5 1.7 11 7.5 11 15.4v9.5z\"/><path class=\"l\" d=\"M21.2 12.6c4 1.9 7 5.3 8.5 9.7\"/><circle class=\"e\" cx=\"18.6\" cy=\"20\" r=\"1.25\"/><path d=\"M10.6 40.5h23.8c1 0 1.8-.8 1.8-1.8v-1.2c0-1-.8-1.8-1.8-1.8H10.6c-1 0-1.8.8-1.8 1.8v1.2c0 1 .8 1.8 1.8 1.8z\"/></g>", "b": "<g transform=\"translate(22.5 23) scale(1.15) translate(-22.5 -23)\"><circle cx=\"22.5\" cy=\"10\" r=\"2.5\"/><path d=\"M22.5 12.8c5.4 4.2 8.4 9 7 13.2-.6 2.1-2.3 3.2-3 4.8h-8c-.7-1.6-2.4-2.7-3-4.8-1.4-4.2 1.6-9 7-13.2z\"/><path class=\"l\" d=\"M22.5 16.8v5.6\"/><rect x=\"14.2\" y=\"28.4\" width=\"16.6\" height=\"3.4\" rx=\"1.3\"/><path d=\"M10.6 40.5h23.8c1 0 1.8-.8 1.8-1.8v-1.2c0-1-.8-1.8-1.8-1.8H10.6c-1 0-1.8.8-1.8 1.8v1.2c0 1 .8 1.8 1.8 1.8z\"/></g>", "q": "<g transform=\"translate(22.5 23) scale(1.15) translate(-22.5 -23)\"><path d=\"M12.4 24.6c-.5-4.4.2-7.6 2-10.8l3.8 4.8 3.3-7.4 3.3 7.4 3.8-4.8c1.8 3.2 2.5 6.4 2 10.8z\"/><circle cx=\"13.9\" cy=\"12.9\" r=\"2.1\"/><circle cx=\"18.4\" cy=\"10.2\" r=\"2.1\"/><circle cx=\"22.5\" cy=\"9.1\" r=\"2.1\"/><circle cx=\"26.6\" cy=\"10.2\" r=\"2.1\"/><circle cx=\"31.1\" cy=\"12.9\" r=\"2.1\"/><rect x=\"12.4\" y=\"24.6\" width=\"20.2\" height=\"3.3\" rx=\"1.2\"/><path d=\"M13.6 27.9h17.8c.4 2.8.2 5.2-.6 7.3H14.2c-.8-2.1-1-4.5-.6-7.3z\"/><path d=\"M10.6 40.5h23.8c1 0 1.8-.8 1.8-1.8v-1.2c0-1-.8-1.8-1.8-1.8H10.6c-1 0-1.8.8-1.8 1.8v1.2c0 1 .8 1.8 1.8 1.8z\"/></g>", "k": "<g transform=\"translate(22.5 23) scale(1.15) translate(-22.5 -23)\"><path d=\"M12.8 25c-.4-4.2.3-7.4 2-10.6l3.7 4.6 3.1-7.2 3.1 7.2 3.7-4.6c1.7 3.2 2.4 6.4 2 10.6z\"/><circle cx=\"14.4\" cy=\"14\" r=\"2\"/><circle cx=\"18.8\" cy=\"11.4\" r=\"2\"/><circle cx=\"26.2\" cy=\"11.4\" r=\"2\"/><circle cx=\"30.6\" cy=\"14\" r=\"2\"/><circle cx=\"22.5\" cy=\"9.2\" r=\"2.3\"/><rect x=\"12.8\" y=\"25\" width=\"19.4\" height=\"3.2\" rx=\"1.2\"/><path d=\"M13.8 28.2h17.4c.4 2.8.2 5.2-.6 7H14.4c-.8-1.8-1-4.2-.6-7z\"/><path d=\"M10.6 40.5h23.8c1 0 1.8-.8 1.8-1.8v-1.2c0-1-.8-1.8-1.8-1.8H10.6c-1 0-1.8.8-1.8 1.8v1.2c0 1 .8 1.8 1.8 1.8z\"/></g>"};
 function glyph(t){return '<svg viewBox="0 0 45 45" aria-hidden="true">'+PIECES[t]+'</svg>'}
 function sqName(r,c){return FILES[c]+(8-r)}
 function draw(){
