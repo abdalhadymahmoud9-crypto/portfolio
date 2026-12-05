@@ -1053,6 +1053,11 @@ html[data-theme="light"] .roles span,html[data-theme="light"] .cgroup .cg-t{colo
 
   <script>
     // التحقق من بيانات النموذج ثم تجهيز رسالة البريد الإلكتروني.
+    const T=(ar,en)=>(document.documentElement.lang==='en'?en:ar);
+    let statusKey=null;
+    const MSG={empty:['من فضلك املأ الاسم والبريد الإلكتروني والرسالة.','Please fill in your name, email and message.'],bad:['من فضلك أدخل بريدًا إلكترونيًا صحيحًا.','Please enter a valid email address.'],sending:['جاري فتح برنامج البريد...','Opening your mail app...']};
+    const setMsg=(k)=>{statusKey=k;status.textContent=T(MSG[k][0],MSG[k][1])};
+    window.__formRelang=()=>{if(statusKey&&status)setMsg(statusKey)};
     const form = document.querySelector('#contact-form');
     const status = document.querySelector('#status');
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -1065,21 +1070,21 @@ html[data-theme="light"] .roles span,html[data-theme="light"] .cgroup .cg-t{colo
       const message = document.querySelector('#message').value.trim();
 
       if (!name || !message || !email) {
-        status.textContent = 'من فضلك املأ الاسم والبريد الإلكتروني والرسالة.';
+        setMsg('empty');
         return;
       }
 
       if (!emailPattern.test(email)) {
-        status.textContent = 'من فضلك أدخل بريدًا إلكترونيًا صحيحًا.';
+        setMsg('bad');
         return;
       }
 
       const recipient = 'abdalhadymahmoud9@gmail.com';
-      const subject = encodeURIComponent(`رسالة من الموقع - ${name}`);
-      const body = encodeURIComponent(`الاسم: ${name}\nالبريد الإلكتروني: ${email}\n\nالرسالة:\n${message}`);
+      const subject = encodeURIComponent(T(`رسالة من الموقع - ${name}`,`Message from the site - ${name}`));
+      const body = encodeURIComponent(T(`الاسم: ${name}\nالبريد الإلكتروني: ${email}\n\nالرسالة:\n${message}`,`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`));
       const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${body}`;
 
-      status.textContent = 'جاري فتح برنامج البريد...';
+      setMsg('sending');
       window.location.href = mailtoUrl;
     });
   </script>
@@ -1118,7 +1123,7 @@ function draw(){
     if(i%8===0)inner+='<span class="pg-co r">'+(8-rr)+'</span>';
     if(i>=56)inner+='<span class="pg-co f">'+FILES[cc]+'</span>';
     if(p)inner+='<span class="pg-pc '+p.color+'">'+glyph(p.type)+'</span>';
-    html+='<div class="'+cls+'" data-sq="'+n+'" role="button" aria-label="'+n+(p?' '+(p.color==='w'?'أبيض':'أسود')+' '+p.type:'')+'">'+inner+'</div>';
+    html+='<div class="'+cls+'" data-sq="'+n+'" role="button" aria-label="'+n+(p?' '+(p.color==='w'?T('أبيض','white'):T('أسود','black'))+' '+p.type:'')+'">'+inner+'</div>';
   }
   boardEl.innerHTML=html;
 }
@@ -1174,19 +1179,28 @@ function onEngine(e){
   if(!m){engineTurn();return}
   lastMove=m;afterMove();
 }
+function T(ar,en){return (document.documentElement.lang==='en')?en:ar}
+var lastEnd=null;
+window.__chessRelang=function(){
+ try{
+  if(lastEnd&&overEl&&!overEl.hidden){renderEnd(lastEnd[0],lastEnd[1],lastEnd[2]);return}
+  if(!over&&game){if(busy)setStatus(T('المحرك بيفكر...','The engine is thinking...'),true);else setStatus(game.inCheck()?T('كش! دورك.','Check! Your move.'):T('دورك.','Your move.'));return}
+  if(!game)setStatus(T('جاهز لما تكون جاهز.','Ready when you are.'));
+ }catch(e){}
+};
 function engineTurn(){
-  busy=true;setStatus('المحرك بيفكر...',true);
+  busy=true;setStatus(T('المحرك بيفكر...','The engine is thinking...'),true);
   worker.postMessage('position fen '+game.fen());
   worker.postMessage('go movetime 2500');
 }
 function afterMove(){
   sel=null;legal=[];draw();renderMoves();renderClocks();
   if(game.isGameOver()){finish();return}
-  if(game.turn()===me){setStatus(game.inCheck()?'كش! دورك.':'دورك.')}
+  if(game.turn()===me){setStatus(game.inCheck()?T('كش! دورك.','Check! Your move.'):T('دورك.','Your move.'))}
   else engineTurn();
 }
 function stamp(){
-  try{return new Date().toLocaleString('ar-EG',{dateStyle:'full',timeStyle:'medium'})}catch(e){return new Date().toString()}
+  try{return new Date().toLocaleString(T('ar-EG','en-GB'),{dateStyle:'full',timeStyle:'medium'})}catch(e){return new Date().toString()}
 }
 function confetti(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -1207,22 +1221,23 @@ function confetti(){
   setTimeout(function(){box.remove()},6000);
 }
 function renderEnd(kind,demo,nMoves){
+  lastEnd=[kind,demo,nMoves];
   over=true;busy=false;resignBtn.disabled=true;newBtn.disabled=false;startEl.hidden=true;stopClock();
   var title,body,win=kind==='win'||kind==='timeout-win',extra='';
-  if(kind==='resign'){title='خسرت هذه الجولة';body='استسلمت. جرّب مرة تانية.'}
-  else if(kind==='lose'){title='كش مات، المحرك كسب';body='المحرك بأقصى قوته بيكسب كتير. جرّب مرة تانية.'}
-  else if(kind==='draw'){title='تعادل';body='انتهت المباراة بالتعادل. الخصم مخصص للفائز فقط، جرّب مرة تانية.'}
-  else if(kind==='timeout-lose'){title='خلص وقتك';body='خمس دقايق خلصوا قبل ما تخلص المباراة. جرّب مرة تانية.'}
-  else if(kind==='timeout-win'){title='كسبت بالوقت';body='وقت المحرك خلص قبل ما يخلصك.'}
+  if(kind==='resign'){title=T('خسرت هذه الجولة','You lost this round');body=T('استسلمت. جرّب مرة تانية.','You resigned. Try again.')}
+  else if(kind==='lose'){title=T('كش مات، المحرك كسب','Checkmate, the engine won');body=T('المحرك بأقصى قوته بيكسب كتير. جرّب مرة تانية.','The engine at full strength wins a lot. Try again.')}
+  else if(kind==='draw'){title=T('تعادل','Draw');body=T('انتهت المباراة بالتعادل. الخصم مخصص للفائز فقط، جرّب مرة تانية.','The game ended in a draw. The discount is only for a win, try again.')}
+  else if(kind==='timeout-lose'){title=T('خلص وقتك','Your time ran out');body=T('خمس دقايق خلصوا قبل ما تخلص المباراة. جرّب مرة تانية.','Five minutes ran out before the game finished. Try again.')}
+  else if(kind==='timeout-win'){title=T('كسبت بالوقت','You won on time');body=T('وقت المحرك خلص قبل ما يخلصك.','The engine ran out of time before it finished you.')}
   else{
-    title='مبروك، كسبت!';
-    body='غلبت Stockfish بأقصى قوته. ليك خصم 25% على خدماتي.';
-    extra='<p class="pg-proof"><strong>خد لقطة شاشة (سكرين شوت) لهذه الشاشة</strong> وابعتها لي من قسم التواصل عشان أطبّق الخصم.</p><p class="pg-stamp" dir="auto">'+stamp()+(nMoves?' · '+nMoves+' نقلة':'')+'</p>';
+    title=T('مبروك، كسبت!','You won!');
+    body=T('غلبت Stockfish بأقصى قوته. ليك خصم 25% على خدماتي.','You beat Stockfish at full strength. You get 25% off my services.');
+    extra='<p class="pg-proof">'+T('<strong>خد لقطة شاشة (سكرين شوت) لهذه الشاشة</strong> وابعتها لي من قسم التواصل عشان أطبّق الخصم.','<strong>Take a screenshot of this screen</strong> and send it to me from the contact section so I can apply the discount.')+'</p><p class="pg-stamp" dir="auto">'+stamp()+(nMoves?' · '+nMoves+T(' نقلة',' moves'):'')+'</p>';
   }
-  var badge=demo?'<p class="pg-demo">معاينة للتجربة فقط، مش فوز حقيقي</p>':'';
-  overEl.innerHTML=badge+'<h3>'+title+'</h3><p>'+body+'</p>'+extra+(win?'<a class="pg-btn pg-btn-main" href="#contact" style="text-decoration:none;display:inline-flex;align-items:center">تواصل معي</a>':'')+'<button type="button" class="pg-btn'+(win?'':' pg-btn-main')+'" id="pg-again">لعبة جديدة</button>';
+  var badge=demo?'<p class="pg-demo">'+T('معاينة للتجربة فقط، مش فوز حقيقي','Preview only, not a real win')+'</p>':'';
+  overEl.innerHTML=badge+'<h3>'+title+'</h3><p>'+body+'</p>'+extra+(win?'<a class="pg-btn pg-btn-main" href="#contact" style="text-decoration:none;display:inline-flex;align-items:center">'+T('تواصل معي','Contact me')+'</a>':'')+'<button type="button" class="pg-btn'+(win?'':' pg-btn-main')+'" id="pg-again">'+T('لعبة جديدة','New game')+'</button>';
   overEl.hidden=false;
-  setStatus(win?'فزت! الخصم 25% على خدماتي من نصيبك.':title);
+  setStatus(win?T('فزت! الخصم 25% على خدماتي من نصيبك.','You won! The 25% discount on my services is yours.'):title);
   document.getElementById('pg-again').onclick=function(){if(demo)location.href=location.pathname;else reset()};
   if(win)confetti();
 }
@@ -1237,14 +1252,14 @@ function reset(){
   stopClock();clockW=CLOCK_MS;clockB=CLOCK_MS;
   resignBtn.disabled=true;newBtn.disabled=true;
   if(worker)worker.postMessage('stop');
-  setStatus('جاهز لما تكون جاهز.');movesEl.innerHTML='';
+  setStatus(T('جاهز لما تكون جاهز.','Ready when you are.'));movesEl.innerHTML='';
   game=Chess?new Chess():null;if(game){me='w';draw()}renderClocks();
 }
 function closePromo(){if(promoEl){promoEl.remove();promoEl=null}}
 function askPromo(from,to){
   promoEl=document.createElement('div');promoEl.className='pg-promo';
   var row='';['q','r','b','n'].forEach(function(t){row+='<div class="pg-sq'+(t==='q'||t==='b'?'':' d')+'" data-p="'+t+'"><span class="pg-pc '+me+'">'+glyph(t)+'</span></div>'});
-  promoEl.innerHTML='<p class="pg-start-t">ترقية البيدق إلى</p><div class="pg-promo-row" dir="ltr">'+row+'</div>';
+  promoEl.innerHTML='<p class="pg-start-t">'+T('ترقية البيدق إلى','Promote the pawn to')+'</p><div class="pg-promo-row" dir="ltr">'+row+'</div>';
   boardEl.parentNode.appendChild(promoEl);
   promoEl.onclick=function(e){var el=e.target.closest('[data-p]');if(!el)return;var p=el.getAttribute('data-p');closePromo();doMove(from,to,p)};
 }
@@ -1267,26 +1282,26 @@ boardEl.addEventListener('click',function(e){
 });
 function begin(color){
   startEl.hidden=true;me=color;
-  setStatus('بيتحمّل المحرك لأول مرة (حوالي 7 ميجا)، ممكن ياخد دقيقة...',true);
+  setStatus(T('بيتحمّل المحرك لأول مرة (حوالي 7 ميجا)، ممكن ياخد دقيقة...','Loading the engine for the first time (about 7 MB), this may take a minute...'),true);
   loadEngine().then(function(){
     game=new Chess();over=false;lastMove=null;sel=null;legal=[];busy=false;
     worker.postMessage('ucinewgame');
     resignBtn.disabled=false;newBtn.disabled=false;movesEl.innerHTML='';
     draw();
     clockW=CLOCK_MS;clockB=CLOCK_MS;renderClocks();startClock();
-    if(me==='w')setStatus('أنت بالأبيض. ابدأ.');else engineTurn();
+    if(me==='w')setStatus(T('أنت بالأبيض. ابدأ.','You are White. Start.'));else engineTurn();
   }).catch(function(){
     startEl.hidden=false;
-    setStatus('تعذّر تحميل المحرك. اتأكد من الإنترنت وجرّب تاني.');
+    setStatus(T('تعذّر تحميل المحرك. اتأكد من الإنترنت وجرّب تاني.','The engine failed to load. Check your connection and try again.'));
   });
 }
 startEl.addEventListener('click',function(e){var b=e.target.closest('[data-color]');if(!b)return;
   if(Chess){game=game||new Chess();begin(b.getAttribute('data-color'));return}
-  setStatus('بيتحمّل المحرك لأول مرة (حوالي 7 ميجا)، ممكن ياخد دقيقة...',true);startEl.hidden=true;
-  import('./chess-rules.js').then(function(m){Chess=m.Chess;begin(b.getAttribute('data-color'))}).catch(function(){startEl.hidden=false;setStatus('تعذّر التحميل. جرّب تاني.')});
+  setStatus(T('بيتحمّل المحرك لأول مرة (حوالي 7 ميجا)، ممكن ياخد دقيقة...','Loading the engine for the first time (about 7 MB), this may take a minute...'),true);startEl.hidden=true;
+  import('./chess-rules.js').then(function(m){Chess=m.Chess;begin(b.getAttribute('data-color'))}).catch(function(){startEl.hidden=false;setStatus(T('تعذّر التحميل. جرّب تاني.','Loading failed. Try again.'))});
 });
-resignBtn.addEventListener('click',function(){if(over)return;if(confirm('تستسلم؟'))finish('resign')});
-newBtn.addEventListener('click',function(){if(!over&&!confirm('تبدأ لعبة جديدة وتتخلى عن الحالية؟'))return;reset()});
+resignBtn.addEventListener('click',function(){if(over)return;if(confirm(T('تستسلم؟','Resign?')))finish('resign')});
+newBtn.addEventListener('click',function(){if(!over&&!confirm(T('تبدأ لعبة جديدة وتتخلى عن الحالية؟','Start a new game and abandon the current one?')))return;reset()});
 var qd=(location.search.match(/[?&]demo=(win|lose)/)||[])[1];
 // empty board preview without loading anything heavy
 boardEl.innerHTML='';
@@ -1315,7 +1330,7 @@ if(qd){renderEnd(qd,true,qd==='win'?23:0);var pl=document.getElementById('play')
         if (meta) meta.setAttribute('content', theme === 'light' ? LIGHT : DARK);
         if (btn) {
           btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-          btn.setAttribute('aria-label', theme === 'light' ? 'التبديل إلى الوضع الليلي' : 'التبديل إلى الوضع النهاري');
+          btn.setAttribute('aria-label', theme === 'light' ? (document.documentElement.lang==='en'?'Switch to dark mode':'التبديل إلى الوضع الليلي') : (document.documentElement.lang==='en'?'Switch to light mode':'التبديل إلى الوضع النهاري'));
         }
         if (remember) { try { localStorage.setItem('mslm-theme', theme); } catch (e) {} }
       }
@@ -1348,7 +1363,7 @@ function loadFont(){var l=d.createElement('link');l.rel='stylesheet';l.href='htt
 if('requestIdleCallback' in window)requestIdleCallback(loadFont,{timeout:2500});else setTimeout(loadFont,1200);
 /* rotating roles */
 var hc=d.querySelector('.hero h1');
-if(hc){var roles=['مطوّر واجهات أمامية','Frontend Developer','بانِي أدوات ويب','Web Tool Builder'],p=d.createElement('p');p.className='roles';p.setAttribute('aria-hidden','true');
+if(hc){var rolesEN=['Frontend Developer','Web Tool Builder'],rolesAR=['مطوّر واجهات أمامية','بانِي أدوات ويب'],roles=(document.documentElement.lang==='en'?rolesEN:rolesAR),p=d.createElement('p');p.className='roles';p.setAttribute('aria-hidden','true');
  p.innerHTML=roles.map(function(t,i){return '<span'+(i?'':' class="on"')+(/[A-Za-z]/.test(t)?' dir="ltr"':'')+'>'+t+'</span>'}).join('');hc.parentNode.insertBefore(p,hc);
  if(!reduce){var k=0,sp=p.children;setInterval(function(){sp[k].classList.remove('on');k=(k+1)%sp.length;sp[k].classList.add('on')},2300)}}
 /* staged reveals */
@@ -1391,26 +1406,44 @@ if(navL){addNav('certificates','الشهادات','Certificates','#services');ad
 /* Arabic / English toggle */
 var lang='ar';try{lang=localStorage.getItem('lang')||(/^en/i.test(navigator.language)&&!localStorage.getItem('lang')?'ar':'ar')}catch(e){}
 var ARDICT={"تخطي إلى المحتوى": "Skip to content", "مرحبًا بك": "Welcome", "مطوّر واجهات أمامية": "Front-end developer", "بانِي أدوات ويب": "Web tool builder", "أنا": "I am", "عبدالهادى محمود": "Abdalhady Mahmoud", "ببني أدوات تساعدني أتعلّم، أركّز، وأعيش بقصد": "I build tools that help me learn, focus and live with intent", "مطور واجهات أمامية (Frontend Web Developer) وطالب بكالوريا. أبني تطبيقات ويب بسيطة وواضحة وسريعة التجاوب.": "Front-end web developer and Baccalaureate student. I build simple, clear, fast web apps.", "أتعلّم": "Learn", "أركّز": "Focus", "أعيش بقصد": "Live with intent", "شاهد المشاريع": "View projects", "تواصل معي": "Contact me", "مشروع (منهم ٣ قيد التطوير)": "projects (3 in development)", "تطبيقات تعمل في المتصفح": "apps that run in the browser", "نبذة شخصية": "About", "عنّي": "About me", "أحب أن أحوّل الفضول والأفكار إلى تجارب عملية.": "I like turning curiosity and ideas into working things.", "عبد الهادي محمود خفاجي": "Abdalhady Mahmoud Khafagy", "طالب في تانية بكالوريا مصرية (دفعة 2026/2027) ومطوّر واجهات أمامية.": "Second-year Egyptian Baccalaureate student (class of 2026/2027) and front-end developer.", "أنا مطور ومبرمج ويب شغوف بالتكنولوجيا، وتطوير التطبيقات، والأمن السيبراني. أهتم بكتابة الكود النظيف، بناء واجهات مستخدم تفاعلية، واستكشاف الأدوات التقنية الحديثة. أؤمن بالتطوير المستمر وبناء مشاريع حقيقية تحل المشكلات.": "I am a web developer who loves technology, app development and cybersecurity. I care about clean code, interactive interfaces and exploring modern tools. I believe in building real projects that solve real problems.", "اهتماماتي": "My interests", "تطوير وتصميم مواقع الويب وتجربة التقنيات الجديدة.": "Building and designing websites, trying new tech.", "استكشاف أدوات الذكاء الاصطناعي وتطبيقاتها.": "Exploring AI tools and what they can do.", "شبكات الكمبيوتر والأمن السيبراني.": "Computer networks and cybersecurity.", "الشطرنج (تصنيف 2000 ELO) ومكعب روبيك وحل الألغاز.": "Chess (rated about 2000 ELO), Rubik's cube and puzzles.", "الطبخ، وتجويد القرآن الكريم.": "Cooking and Quran recitation (tajweed).", "ما أستخدمه": "What I use", "المهارات": "Skills", "تقنيات وأدوات أستكشفها وأستخدمها في رحلتي البرمجية.": "Technologies and tools I use on my coding journey.", "تطوير الويب": "Web development", "اللغات": "Languages", "الشطرنج": "Chess", "أعمال منشورة": "Published work", "المشاريع": "Projects", "لقطات حقيقية من ثلاثة تطبيقات تعمل مباشرة في المتصفح، وباقي مشاريعي في القائمة تحتها. كل مشروع تحت واحد من ثلاثة محاور: أتعلّم، أركّز، أعيش بقصد.": "Real screenshots from three apps that run live in the browser, and the rest of my projects below. Each project sits under one of three themes: learn, focus, live with intent.", "عن نسخ الأندرويد:": "About the Android builds:", "زرار «تحميل APK» بينزّل نسخة أندرويد من التطبيق. النسخة دي مش تطبيق أصلي: هي نفس الموقع جوّه قالب موبايل (WebView)، يعني بتحتاج نت عشان تشتغل. وأول مرة تثبّت، أندرويد هيطلب منك تسمح بالتثبيت من مصدر غير معروف: من إعدادات الموبايل اسمح للمتصفح اللي نزّلت منه.": "The \"Download APK\" button downloads an Android build of the app. It is not a native app: it is the same site inside a mobile WebView, so it needs a connection to work. The first time you install it, Android will ask you to allow installs from an unknown source: allow it for the browser you downloaded from in your phone settings.", "تطبيق ويب": "Web app", "مراجعة مباريات الشطرنج بتحليل محرك Stockfish وشرح عربي لكل نقلة، واللعب ضد المحرك. يُحمَّل المحرك فقط عند الطلب.": "Replay chess games with Stockfish analysis and a plain explanation of every move, or play the engine. The engine loads only on request.", "تفاصيل أكثر": "More details", "الفكرة": "The idea", "مراجعة مباراة شطرنج وتقييم النقلات بمحرك، أو اللعب ضد المحرك أو صديق على نفس الجهاز.": "Replay a game and grade the moves with an engine, or play the engine or a friend on the same device.", "اللي اتبنى": "What I built", "قواعد الشطرنج الكاملة بالاختبارات، وتقييم لكل نقلة، وشرح عربي لكل نقلة.": "Complete chess rules with tests, a grade for every move, and a written explanation of each move.", "تفصيلة هندسية": "Engineering detail", "محرك Stockfish lite بيتحمّل لما تضغط تحليل بس، والحجم (": "The Stockfish lite engine downloads only when you press analyze, and its size (", ") بيظهر قبلها. الشرح مبني من أرقام المحرك فقط، بدون نموذج لغوي.": ") is shown before that. The explanation is built from the engine's numbers only, with no language model.", "جرّب بنفسك": "Try it yourself", "الكود": "Code", "تحميل APK": "Download APK", "جرّب بنفسك: المباراة جاهزة، اضغط «Analyze game» (بيحمّل المحرك": "Try it yourself: the game is ready, press \"Analyze game\" (it loads the engine", "عربي وإنجليزي": "Arabic and English", "مدرّب كتابة بالعربي والإنجليزي: دورة على مراحل بدروس صغيرة وتمارين للحروف الضعيفة واختبارات مراحل وامتحان نهائي، وبيقيس السرعة والدقة.": "A typing trainer for Arabic and English: a staged course with short lessons, drills for your weak keys, stage tests and a final exam, measuring speed and accuracy.", "تدريب كتابة بالعربي والإنجليزي مع قياس السرعة والدقة.": "Typing practice in Arabic and English with speed and accuracy measured.", "اختبار 30 أو 60 ثانية، 12 درس أصابع، وكورس على مراحل بامتحان نهائي.": "A 30 or 60 second test, 12 finger lessons, and a staged course with a final exam.", "حساب السرعة والدقة في ملف منفصل عليه اختبارات، والتشكيل بيتجاهل في المقارنة. التقدّم بيتحفظ في المتصفح، وبيتزامن بس لو سجّلت دخول.": "Speed and accuracy are computed in a separate file with its own tests, and diacritics are ignored in the comparison. Progress is saved in the browser and syncs only if you sign in.", "تسجيل دخول Google اختياري لمزامنة التقدّم. الشهادة بتسجّل إتمام الدورة داخل التطبيق بس، وهي مش معتمدة ولا بتثبت هوية أو مستوى.": "Optional Google sign-in to sync progress. The certificate only records that you finished the course inside the app; it is not accredited and does not prove identity or level.", "جرّب بنفسك: اكتب الكلمات اللي قدامك في الخانة وشوف سرعتك.": "Try it yourself: type the words in front of you and watch your speed.", "مؤقت وخطة": "Timer and plan", "مؤقت مذاكرة وخطة أسبوعية وسجل: جلسات تركيز، هدف أسبوعي لكل مادة، وتتبع التتابع اليومي.": "A study timer, weekly plan and log: focus sessions, a weekly target per subject, and daily streak tracking.", "مؤقت مذاكرة بيربط الجلسات بهدف أسبوعي لكل مادة.": "A study timer that ties sessions to a weekly target per subject.", "جلسات 15 و25 و45 و60 دقيقة، وهدف أسبوعي لكل مادة، ودقايق كل يوم وعدّاد أيام متتالية.": "15, 25, 45 and 60 minute sessions, a weekly target per subject, daily minutes and a streak counter.", "المؤقت بيحسب من وقت الانتهاء، فيفضل دقيق حتى لو المتصفح بطّأ التبويب. منطق الحساب دوال منفصلة عليها اختبارات.": "The timer counts from the end time, so it stays accurate even if the browser throttles the tab. The calculation lives in separate functions with tests.", "جرّب بنفسك: اختار المادة واضغط «Start to Focus».": "Try it yourself: pick the subject and press \"Start to Focus\".", "مشاريع أخرى": "Other projects", "اضغط على أي مشروع لتفتح تفاصيله.": "Tap any project to open its details.", "نظام تشغيل": "Operating system", "توزيعة لينكس عربية أولًا مبنية على Arch Linux بواجهة KDE Plasma، ومعاها مواقيت الصلاة والمصحف والأذكار والقبلة وثيمات عربية. لسه قيد التطوير: مفيش نسخة نظام كاملة للتحميل، واللي تحت ديمو للموقع في قالب موبايل.": "An Arabic-first Linux distribution built on Arch Linux with KDE Plasma, plus prayer times, a Quran reader, remembrances, qibla and Arabic themes. Still in development: there is no full system image to download, and what you see below is a demo of the site in a mobile frame.", "زيارة الموقع": "Visit site", "ذاكر بقا": "Zaker Ba2a", "مفيش لقطة منشورة لسه: نسخة الويب بتتجهز، وهتتضاف هنا أول ما تنزل.": "No screenshot published yet: the web version is being prepared and will be added here as soon as it ships.", "داخل MSLM OS": "Inside MSLM OS", "أوفلاين": "Offline", "منصة مذاكرة للبكالوريا المصرية: مواد المسار والمواد الإضافية، دروس بعناوينها وروابط كتبها الرسمية، تقدّم لكل مادة، قائمة مراجعة للدروس اللي محتاجة تركيز، امتحان تجريبي، وبوت «بكالورياوي». بتشتغل أوفلاين بعد أول فتح، وجاية كمان كتطبيق جوه MSLM OS.": "A study platform for the Egyptian Baccalaureate: track and extra subjects, lessons with their titles and links to official books, progress per subject, a review list for lessons that need work, a mock exam, and a \"Baccaloriawy\" bot. Works offline after the first load, and it is coming as an app inside MSLM OS.", "وعي أخضر": "Waei Akhdar", "موقع توعوي": "Awareness site", "مدرسة": "School", "أنشطة مدرسية": "School activities", "مبادرة توعية ضد التدخين والإدمان لمدرسة بركة غطاس الثانوية المشتركة: دليل مبسّط للمواد وعلامات الخطر، خرافة أم حقيقة، قصص أمل، حاسبة توفير مالية، واختبار «سفير التوعية» بشهادة في الآخر. اللغة كلها بلا تخويف وبلا وصمة، وفيها قسم للمساعدة وطلب الدعم.": "An anti-smoking and addiction awareness initiative for Barakat Ghattas Secondary School: a plain guide to substances and warning signs, myth or fact, stories of hope, a savings calculator, and an \"awareness ambassador\" quiz with a certificate at the end. No scare tactics and no stigma, with a help section and a way to ask for support.", "مزامنة Google اختيارية": "Optional Google sync", "مخطط يومي بجدول ساعات من 04:00 إلى 22:00، أهداف اليوم، قائمة مهام وملاحظات. تسجيل دخول Google اختياري للمزامنة.": "A day planner with an hour grid from 04:00 to 22:00, daily goals, a task list and notes. Optional Google sign-in to sync.", "فتح التطبيق": "Open app", "جنيه مصري": "Egyptian pound", "متتبع مصروفات بميزانية شهرية وفئات ومتوسط يومي. المبالغ بالجنيه المصري ومخزنة بالقروش لتجنب أخطاء الكسور.": "An expense tracker with a monthly budget, categories and a daily average. Amounts are in Egyptian pounds and stored in piastres to avoid rounding errors.", "محلل لقراءات النبض من ملف CSV: يحلل القراءات ويعرض خطوات التصفية وحدودها.": "An analyser for pulse readings from a CSV file: it reads the data and shows the filtering steps and their limits.", "مراجعة متباعدة": "Spaced review", "بطاقات مراجعة بنظام الصناديق (Leitner): تضيف بطاقاتك أو تستورد CSV، وتراجع اللي جه ميعاده بس. فيه عداد أيام متتالية وتصدير للبطاقات. البيانات في المتصفح بدون حساب.": "Flashcards with a Leitner box system: add your own cards or import a CSV, and review only what is due. Includes a streak counter and card export. Data stays in the browser with no account.", "متتبّع عادات: أيام محددة لكل عادة، سلاسل التزام حالية وأفضل، خريطة حرارية لآخر ١٦ أسبوع، ونسب الإنجاز. بياناته على الجهاز مع تصدير واستيراد JSON.": "A habit tracker: chosen days per habit, current and best streaks, a heatmap for the last 16 weeks, and completion rates. Data stays on the device with JSON export and import.", "تجريبي": "Experimental", "بحث في المصادر الإسلامية": "Islamic source search", "مساعد بحث بالعربي في مصادر إسلامية، بيعرض المصادر اللي رجع لها مع الإجابة. نسخة تجريبية: الإجابات المولَّدة ممكن تغلط، وده مش فتوى ولا مرجع ديني. راجع المصادر المعروضة واسأل أهل العلم.": "An Arabic search assistant over Islamic sources that shows the sources it used alongside the answer. Experimental: generated answers can be wrong, and this is not a fatwa or a religious reference. Check the sources shown and ask people of knowledge.", "القبلة والأذكار": "Qibla and remembrances", "مواعيد الصلاة بالطريقة المصرية (الهيئة المصرية العامة للمساحة) مع عدّاد للصلاة الجاية واتجاه القبلة وأذكار حصن المسلم بعدّاد يومي. المواعيد حسابية وممكن تختلف دقيقة عن مسجدك، والأذكار منسوخة من ملف JSON عام بدون تخريج.": "Prayer times by the Egyptian method (Egyptian General Authority of Survey) with a countdown to the next prayer, qibla direction, and Hisn al-Muslim remembrances with a daily counter. Times are calculated and may differ a minute from your mosque, and the remembrances are copied from a public JSON file without grading.", "لا توجد لقطة: مفيش نسخة منشورة للتجربة.": "No screenshot: there is no published version to try.", "أندرويد": "Android", "إضافة Chrome": "Chrome extension", "فلتر اختياري للمحتوى غير اللائق لأجهزتي الشخصية: مصدر تطبيق أندرويد وإضافة لمتصفح Chrome. مشروع تجريبي: لم يُختبر على جهاز فعلي، ولا يوجد ملف APK عام، ولم يُحدَّد ترخيص للكود بعد. الكود متاح للاطلاع فقط.": "An optional filter for inappropriate content for my own devices: an Android app source and a Chrome extension. Experimental: not tested on a real device, no public APK, and no licence chosen for the code yet. The code is available to read only.", "قيد التطوير": "In development", "تطبيق أندرويد بدون إنترنت: بيفتح بوابة قراءة قبل التطبيقات اللي تختارها، لازم تستنى ١٠ ثواني على الأقل وبعدين تضغط زر القراءة بنفسك. مشروع تجريبي قيد التطوير: الكود بيتبني واختبارات المنطق بتعدّي، لكن التشغيل الفعلي على الجهاز لسه محتاج تأكيد. مفيش نسخة منشورة، والكود خاص حاليًا.": "An offline Android app: it opens a reading gate before the apps you choose, you have to wait at least 10 seconds and then press the read button yourself. Experimental, in development: the code builds and the logic tests pass, but real on-device behaviour still needs confirming. No published build, and the code is private for now.", "إنجازات": "Achievements", "الشهادات": "Certificates", "مسار TOFAS في جافاسكريبت: المستوى 1 ثم 2 ثم 3": "The TOFAS JavaScript path: level 1, then 2, then 3", "جافاسكريبت المستوى 1": "JavaScript Level 1", "TOFAS · SPRiX Inc. / جامعة هيروشيما": "TOFAS · SPRiX Inc. / Hiroshima University", "6 أبريل 2026": "6 April 2026", "التحقق من الشهادة": "Verify certificate", "جافاسكريبت المستوى 2": "JavaScript Level 2", "29 يونيو 2026": "29 June 2026", "جافاسكريبت المستوى 3": "JavaScript Level 3", "30 يوليو 2026": "30 July 2026", "المهارات الضرورية في سوق العمل": "Essential skills for the job market", "منصة فرصة التعليمية": "Forsa learning platform", "5 ديسمبر 2026": "5 December 2026", "مقدمة في HTML": "Introduction to HTML", "سطر، أكاديمية طويق": "Satr, Tuwaiq Academy", "19 يوليو 2026": "19 July 2026", "مقدمة في CSS": "Introduction to CSS", "منصة معارف": "Maaref platform", "21 يوليو 2026": "21 July 2026", "أقدر أساعدك إزاي؟": "How I can help", "خدماتي": "Services", "بحوّل اللي محتاجه لحلول ويب واضحة وسهلة الاستخدام.": "I turn your needs into clear, easy-to-use web solutions.", "تطوير الواجهات الأمامية": "Front-end development", "صفحات وتطبيقات ويب سريعة وتشتغل كويس على كل الشاشات.": "Fast pages and web apps that work well on every screen.", "تصميم واجهات المستخدم": "UI design", "ألوان وتخطيطات مريحة للعين وواضحة في الاستخدام.": "Colours and layouts that are easy on the eye and clear to use.", "تطوير البرمجيات والأفكار": "Software and ideas", "بحوّل الفكرة لمشروع ويب شغّال ومنشور أونلاين.": "I turn the idea into a working web project, live online.", "تحدَّ الموقع": "Challenge the site", "العب شطرنج ضدّ الموقع": "Play chess against the site", "الخصم هو Stockfish بأقصى قوته، بلا مستوى سهل، والمباراة بخمس دقايق لكل لاعب. لو غلبته وكسبت المباراة تاخد": "The opponent is Stockfish at full strength, no easy mode, five minutes per player. Beat it and win the game and you get", "خصم 25% على خدماتي": "25% off my services", ". محدّش بيكسبه كتير، بس جرّب.": ". Almost nobody beats it, but try.", "اختار لونك وابدأ": "Pick your colour and start", "أبيض (تبدأ أنت)": "White (you start)", "أسود": "Black", "المحرك (حوالي 7 ميجابايت) بيتحمّل مرة واحدة فقط لما تضغط ابدأ، مش مع فتح الموقع.": "The engine (about 7 MB) downloads once, only when you press start, not when the page opens.", "أنت": "You", "المحرك": "Engine", "جاهز لما تكون جاهز.": "Ready when you are.", "استسلام": "Resign", "لعبة جديدة": "New game", "الفائز بيتواصل معايا من قسم التواصل تحت، والخصم 25% بيتطبق على خدماتي.": "Winners reach me through the contact section below, and the 25% discount applies to my services.", "خلّينا نتواصل": "Let's talk", "تعالى نشتغل مع بعض": "Let's work together", "عندك فكرة أو مشروع؟ ابعتلي رسالة.": "Got an idea or a project? Send me a message.", "الاسم": "Name", "البريد الإلكتروني": "Email", "الرسالة": "Message", "إرسال": "Send", "راسلني مباشرة": "Reach me directly", "واتساب": "WhatsApp", "ابدأ محادثة": "Start a chat", "شاهد الكود والمشاريع": "See the code and projects", "خلّينا نبني حاجة": "Let's build something", "تفضل معاك": "memorable", "ابعتلي رسالة": "Send me a message"};
-var ARATTR={"القائمة الرئيسية": "Main menu", "التبديل إلى الوضع النهاري": "Switch to light mode", "تبديل الوضع الليلي والنهاري": "Toggle dark and light mode", "فتح القائمة": "Open menu", "محاور المشاريع": "Project themes", "ملخص": "Summary", "لقطة شاشة حقيقية من Chess Studio: لوحة الشطرنج وقائمة النقلات": "Real screenshot of Chess Studio: the board and the move list", "لقطة شاشة حقيقية من Typing Trainer: اختبار كتابة بالعربي": "Real screenshot of Typing Trainer: an Arabic typing test", "لقطة شاشة حقيقية من Focus Desk: مؤقت التركيز": "Real screenshot of Focus Desk: the focus timer", "لقطة من موقع MSLM OS: نظام لينكس عربي": "Screenshot of the MSLM OS site: an Arabic Linux system", "لقطة من تطبيق Daily Planner: جدول الساعات وأهداف اليوم": "Screenshot of Daily Planner: the hour grid and daily goals", "لقطة من تطبيق Ledger: الميزانية الشهرية والفئات": "Screenshot of Ledger: the monthly budget and categories", "لقطة من تطبيق Pulse Analysis: رفع ملف CSV": "Screenshot of Pulse Analysis: uploading a CSV file", "لقطة من تطبيق Flashcards: شاشة المراجعة": "Screenshot of Flashcards: the review screen", "لقطة من تطبيق Habit Tracker: شاشة النهارده": "Screenshot of Habit Tracker: today's screen", "لقطة من تطبيق Ayah: شاشة المحادثة": "Screenshot of Ayah: the chat screen", "لقطة من تطبيق Prayer Times: الصلاة القادمة والمواعيد": "Screenshot of Prayer Times: the next prayer and the schedule", "المهارات الضرورية في سوق العمل": "Essential skills for the job market", "مقدمة في HTML": "Introduction to HTML", "مقدمة في CSS": "Introduction to CSS", "رقعة الشطرنج": "Chess board", "ساعة المباراة": "Match clock", "وسائل التواصل المباشرة": "Direct contact options", "ختام": "Closing"};
+var ARATTR={"النقلات": "Moves", "العودة إلى الأعلى": "Back to top", "إغلاق القائمة": "Close menu", "القائمة الرئيسية": "Main menu", "التبديل إلى الوضع النهاري": "Switch to light mode", "تبديل الوضع الليلي والنهاري": "Toggle dark and light mode", "فتح القائمة": "Open menu", "محاور المشاريع": "Project themes", "ملخص": "Summary", "لقطة شاشة حقيقية من Chess Studio: لوحة الشطرنج وقائمة النقلات": "Real screenshot of Chess Studio: the board and the move list", "لقطة شاشة حقيقية من Typing Trainer: اختبار كتابة بالعربي": "Real screenshot of Typing Trainer: an Arabic typing test", "لقطة شاشة حقيقية من Focus Desk: مؤقت التركيز": "Real screenshot of Focus Desk: the focus timer", "لقطة من موقع MSLM OS: نظام لينكس عربي": "Screenshot of the MSLM OS site: an Arabic Linux system", "لقطة من تطبيق Daily Planner: جدول الساعات وأهداف اليوم": "Screenshot of Daily Planner: the hour grid and daily goals", "لقطة من تطبيق Ledger: الميزانية الشهرية والفئات": "Screenshot of Ledger: the monthly budget and categories", "لقطة من تطبيق Pulse Analysis: رفع ملف CSV": "Screenshot of Pulse Analysis: uploading a CSV file", "لقطة من تطبيق Flashcards: شاشة المراجعة": "Screenshot of Flashcards: the review screen", "لقطة من تطبيق Habit Tracker: شاشة النهارده": "Screenshot of Habit Tracker: today's screen", "لقطة من تطبيق Ayah: شاشة المحادثة": "Screenshot of Ayah: the chat screen", "لقطة من تطبيق Prayer Times: الصلاة القادمة والمواعيد": "Screenshot of Prayer Times: the next prayer and the schedule", "المهارات الضرورية في سوق العمل": "Essential skills for the job market", "مقدمة في HTML": "Introduction to HTML", "مقدمة في CSS": "Introduction to CSS", "رقعة الشطرنج": "Chess board", "ساعة المباراة": "Match clock", "وسائل التواصل المباشرة": "Direct contact options", "ختام": "Closing"};
 var _oT=[],_oA=[];
 function _hasAr(x){return /[\u0600-\u06FF]/.test(x)}
-function applyDict(l){
+function applyDict(l,scope){
  if(l==="en"){
-  if(!_oT.length){
-   var w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT,null),n;
+  {
+   var w=d.createTreeWalker(scope||d.body,NodeFilter.SHOW_TEXT,null),n;
    while((n=w.nextNode())){var t=n.nodeValue;if(t&&_hasAr(t)){var k=t.trim();if(ARDICT[k]){_oT.push([n,t]);n.nodeValue=t.replace(k,ARDICT[k])}}}
-   [].forEach.call(d.querySelectorAll("[alt],[aria-label],[title],[placeholder]"),function(e){["alt","aria-label","title","placeholder"].forEach(function(a){var v=e.getAttribute(a);if(v&&_hasAr(v)){var k=v.trim();if(ARATTR[k]){_oA.push([e,a,v]);e.setAttribute(a,ARATTR[k])}}})});
+   [].forEach.call((scope||d).querySelectorAll("[alt],[aria-label],[title],[placeholder]"),function(e){["alt","aria-label","title","placeholder"].forEach(function(a){var v=e.getAttribute(a);if(v&&_hasAr(v)){var k=v.trim();if(ARATTR[k]){_oA.push([e,a,v]);e.setAttribute(a,ARATTR[k])}}})});
   }
  }else{
   for(var i=0;i<_oT.length;i++){_oT[i][0].nodeValue=_oT[i][1]}_oT.length=0;
   for(var j=0;j<_oA.length;j++){_oA[j][0].setAttribute(_oA[j][1],_oA[j][2])}_oA.length=0;
  }
 }
+var _mo=null,_mt=null,_tr=false;
+function watchDynamic(){
+ if(_mo){_mo.disconnect();_mo=null}
+ if(lang!=='en')return;
+ if(!window.MutationObserver)return;
+ _mo=new MutationObserver(function(ms){
+  if(_tr)return;
+  clearTimeout(_mt);
+  _mt=setTimeout(function(){
+   _tr=true;
+   try{ms.forEach(function(m){var t=m.target;if(t.nodeType!==1)t=t.parentNode;if(t&&t.nodeType===1&&!t.closest('script,style,code,pre'))applyDict('en',t)})}catch(e){}
+   _tr=false;
+  },80);
+ });
+ _mo.observe(d.body,{childList:true,subtree:true,characterData:true});
+}
 function setLang(l,save){lang=l;root.lang=l;document.title=l==='en'?'Abdalhady Mahmoud | Front-End Developer':'عبد الهادي محمود | مطور واجهات أمامية';root.dir=l==='en'?'ltr':'rtl';
  d.querySelectorAll('[data-en]').forEach(function(el){if(el.getAttribute('data-ar')===null)el.setAttribute('data-ar',el.innerHTML);el.innerHTML=l==='en'?el.getAttribute('data-en'):el.getAttribute('data-ar')});
  var lb=d.getElementById('lang-btn');if(lb){lb.textContent=l==='en'?'AR':'EN';lb.setAttribute('aria-label',l==='en'?'Switch to Arabic':'Switch to English')}
  var mn=d.getElementById('menu');if(mn)mn.setAttribute('aria-label',l==='en'?'Menu':'القائمة');
- if(save){try{localStorage.setItem('lang',l)}catch(e){}}applyDict(l);}
+ if(save){try{localStorage.setItem('lang',l)}catch(e){}}applyDict(l);watchDynamic();
+ try{if(window.__chessRelang)window.__chessRelang()}catch(e){}
+ try{if(window.__formRelang)window.__formRelang()}catch(e){}}
 window.__setLang=setLang;
 /* full-screen menu */
 var nav=d.querySelector('.nav-links'),act=d.querySelector('.nav-actions');
