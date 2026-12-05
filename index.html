@@ -694,6 +694,31 @@ html[dir="ltr"] .hv b{text-align:left}
 .pg-clock.on{border-color:#ff5a78}
 .pg-clock.low .pg-clock-t{color:#ff5a78}
 .pg-moves{background:#0f0f16}
+
+/* hero portrait */
+.hero-visual{display:none!important}
+.hero-photo{margin:34px auto 0;width:min(78vw,320px);aspect-ratio:480/715;position:relative;border-radius:26px;overflow:hidden;background:#0b0809}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+html:not([data-theme="light"]) .hero-photo{background:none;border-radius:0;overflow:visible}
+html:not([data-theme="light"]) .hero-photo img{-webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 42%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 78% 82% at 50% 42%,#000 55%,transparent 100%)}
+html[data-theme="light"] .hero-photo{box-shadow:0 24px 60px rgba(90,30,40,.22);border:1px solid rgba(0,0,0,.08)}
+@media(min-width:1000px){.hero-photo{position:absolute;left:0;top:-10px;margin:0;width:340px}
+html[dir=ltr] .hero-photo{left:auto;right:0}}
+
+/* hero thread buttons: fluid motion */
+.threads a{transition:transform .38s cubic-bezier(.22,1,.36,1),background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .38s cubic-bezier(.22,1,.36,1);will-change:transform;-webkit-tap-highlight-color:transparent;position:relative}
+.threads a:hover{transform:translateY(-3px);box-shadow:0 10px 24px -8px rgba(255,90,120,.55)}
+.threads a:active{transform:translateY(0) scale(.95);box-shadow:none;transition-duration:.12s}
+.threads a:focus-visible{outline:2px solid var(--c5);outline-offset:3px;transform:translateY(-2px)}
+.js .threads li{opacity:0;transform:translateY(10px);animation:thr .7s cubic-bezier(.22,1,.36,1) forwards}
+.js .threads li:nth-child(1){animation-delay:.15s}.js .threads li:nth-child(2){animation-delay:.25s}.js .threads li:nth-child(3){animation-delay:.35s}
+@keyframes thr{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.js .threads li{opacity:1;transform:none;animation:none}.threads a:hover,.threads a:active{transform:none}}
+/* chess panel: neutral in both themes */
+.play-side{background:#0f0f16;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:18px;color:#f5f1f4;--c1:#06060a;--c2:#0f0f16;--c3:#24242e;--c4:#2a0f1b;--c5:#ff5a78;--c6:#b9b2bd;--c7:#f5f1f4}
+.play-side .pg-hint,.play-side .pg-status{color:#b9b2bd}
+.play-side .pg-clock{background:#17171f}.play-side .pg-moves{background:#17171f;color:#f5f1f4}
+.play-side .pg-btn{color:#f5f1f4}
 </style>
 </head>
 <body>
@@ -732,7 +757,7 @@ html[dir="ltr"] .hv b{text-align:left}
         <a class="button button-primary" href="#projects" data-en="View projects">شاهد المشاريع</a>
         <a class="button button-secondary" href="#contact" data-en="Contact me">تواصل معي</a>
       </div>
-      <div class="stats" aria-label="ملخص"><div class="stat"><b>15</b><span data-en="projects (3 in development)">مشروع (منهم ٣ قيد التطوير)</span></div><div class="stat"><b>12</b><span data-en="apps that run in the browser">تطبيقات تعمل في المتصفح</span></div></div><div class="hero-visual" aria-hidden="true"><div class="hv hv1"><i></i><div><b>Chess Studio</b><span data-en="Runs in the browser">يعمل في المتصفح</span></div></div><div class="hv hv2"><i></i><div><b>Ledger</b><span data-en="Runs in the browser">يعمل في المتصفح</span></div></div><div class="hv hv3"><i></i><div><b>Daily Planner</b><span data-en="Runs in the browser">يعمل في المتصفح</span></div></div></div>
+      <div class="stats" aria-label="ملخص"><div class="stat"><b>15</b><span data-en="projects (3 in development)">مشروع (منهم ٣ قيد التطوير)</span></div><div class="stat"><b>12</b><span data-en="apps that run in the browser">تطبيقات تعمل في المتصفح</span></div></div><figure class="hero-photo"><picture><source type="image/webp" srcset="img/portrait-480.webp 480w, img/portrait-800.webp 800w" sizes="(min-width:1000px) 340px, 78vw"><img src="img/portrait-480.jpg" srcset="img/portrait-480.jpg 480w, img/portrait-800.jpg 800w" sizes="(min-width:1000px) 340px, 78vw" width="480" height="715" alt="Abdalhady Mahmoud" data-en-alt="Abdalhady Mahmoud" loading="lazy" decoding="async"></picture></figure>
     </div>
   </header>
 
@@ -771,10 +796,12 @@ html[dir="ltr"] .hv b{text-align:left}
           <article class="card">
             <h3 data-en="Web development">تطوير الويب</h3>
             <div class="badges" lang="en" dir="ltr">
-              <span class="badge">HTML</span>
-              <span class="badge">CSS</span>
-              <span class="badge">JavaScript</span>
-              <span class="badge">Python</span>
+              <span class="badge">HTML · Satr</span>
+              <span class="badge">CSS · Satr</span>
+              <span class="badge">JavaScript · TOFAS L1–L3</span>
+              <span class="badge">Responsive UI</span>
+              <span class="badge">Arabic RTL / English LTR</span>
+              <span class="badge">Stockfish in the browser</span>
             </div>
           </article>
           <article class="card">
