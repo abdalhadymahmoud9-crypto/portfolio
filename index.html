@@ -740,6 +740,23 @@ html[dir=ltr] .hero-photo{left:auto;right:0}}
 :root:not([data-theme="light"]) .feat-a .links a:first-child{background:linear-gradient(135deg,#ff5a78,#ff8a5c);border-color:transparent;color:#06060a}
 :root:not([data-theme="light"]) .feat-a .links a:first-child:hover{background:#ff5a78;color:#06060a}
 :root:not([data-theme="light"]) .feat-a .ftheme.t-learn{background:#ff5a78;color:#06060a}
+
+/* project rows: smoother motion */
+:root{interpolate-size:allow-keywords}
+.mini{transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .35s ease,box-shadow .5s cubic-bezier(.22,1,.36,1),background-color .35s ease}
+.mini summary{transition:background-color .35s ease,transform .25s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}
+.mini summary:active{transform:scale(.985);background-color:rgba(255,255,255,.06)}
+.mini summary::after{transition:transform .45s cubic-bezier(.22,1,.36,1),background-color .35s ease,color .35s ease}
+.mini[open] summary::after{transform:rotate(180deg)}
+.mini .mlogo{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.mini summary:hover .mlogo{transform:scale(1.06) rotate(-3deg)}
+.mini::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .5s cubic-bezier(.22,1,.36,1),opacity .4s ease .05s,content-visibility .5s allow-discrete}
+.mini[open]::details-content{block-size:auto;opacity:1}
+@supports not selector(::details-content){.mini[open] .mbody{animation:mbIn .45s cubic-bezier(.22,1,.36,1)}}
+@keyframes mbIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.mini,.mini summary,.mini summary::after,.mini .mlogo,.mini::details-content{transition:none!important;animation:none!important}.mini summary:hover .mlogo{transform:none}}
+/* light theme: coral text readable */
+html[data-theme="light"] .roles span,html[data-theme="light"] .cgroup .cg-t{color:#b23a52}
 </style>
 </head>
 <body>
