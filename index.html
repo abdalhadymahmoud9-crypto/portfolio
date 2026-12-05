@@ -719,6 +719,27 @@ html[dir=ltr] .hero-photo{left:auto;right:0}}
 .play-side .pg-hint,.play-side .pg-status{color:#b9b2bd}
 .play-side .pg-clock{background:#17171f}.play-side .pg-moves{background:#17171f;color:#f5f1f4}
 .play-side .pg-btn{color:#f5f1f4}
+
+/* chess board contrast */
+.pg-sq{background:#dcd7e4!important}
+.pg-sq.d{background:#5c5772!important}
+.pg-pc svg{stroke-width:2.2}
+.pg-pc.w{--pf:#ffffff;--ps:#0a0a10}
+.pg-pc.b{--pf:#0a0a10;--ps:#ffffff}
+.pg-co{color:#5c5772}.pg-sq.d .pg-co{color:#f5f1f4}
+
+/* dark theme: featured card text must read on the dark card */
+:root:not([data-theme="light"]) .feat-a{color:#f5f1f4}
+:root:not([data-theme="light"]) .feat-a .fhead h3{color:#f5f1f4}
+:root:not([data-theme="light"]) .feat-a .fbody p,:root:not([data-theme="light"]) .feat-a .story dd{color:#d6d0da}
+:root:not([data-theme="light"]) .feat-a .try-hint{color:#b9b2bd!important}
+:root:not([data-theme="light"]) .feat-a .tag{background:rgba(255,255,255,.1);color:#f5f1f4}
+:root:not([data-theme="light"]) .feat-a .story dt{background:rgba(255,255,255,.12);color:#f5f1f4}
+:root:not([data-theme="light"]) .feat-a .more summary{background:rgba(255,255,255,.12);color:#f5f1f4}
+:root:not([data-theme="light"]) .feat-a .links a{border-color:rgba(255,255,255,.35);color:#f5f1f4}
+:root:not([data-theme="light"]) .feat-a .links a:first-child{background:linear-gradient(135deg,#ff5a78,#ff8a5c);border-color:transparent;color:#06060a}
+:root:not([data-theme="light"]) .feat-a .links a:first-child:hover{background:#ff5a78;color:#06060a}
+:root:not([data-theme="light"]) .feat-a .ftheme.t-learn{background:#ff5a78;color:#06060a}
 </style>
 </head>
 <body>
@@ -805,15 +826,6 @@ html[dir=ltr] .hero-photo{left:auto;right:0}}
             </div>
           </article>
           <article class="card">
-            <h3 data-en="Tools and operating systems">الأدوات وأنظمة التشغيل</h3>
-            <div class="badges" lang="en" dir="ltr">
-              <span class="badge">Git &amp; GitHub</span>
-              <span class="badge">Vercel (Hosting)</span>
-              <span class="badge">Linux (Zorin OS) &amp; Terminal</span>
-              <span class="badge">UI/UX Design &amp; Canva</span>
-            </div>
-          </article>
-          <article class="card">
             <h3 data-en="Languages">اللغات</h3>
             <div class="badges" lang="en" dir="ltr">
               <span class="badge">Arabic · C1</span>
@@ -891,21 +903,21 @@ html[dir=ltr] .hero-photo{left:auto;right:0}}
 
     <section class="section" id="services">
       <div class="container">
-        <p class="eyebrow" data-en="How I can help">كيف أستطيع المساعدة؟</p>
+        <p class="eyebrow" data-en="How I can help">أقدر أساعدك إزاي؟</p>
         <h2 class="section-heading" data-en="Services">خدماتي</h2>
-        <p class="section-lead" data-en="I turn your needs into clear, easy-to-use web solutions.">أحوّل احتياجاتك إلى حلول ويب واضحة وسهلة الاستخدام.</p>
+        <p class="section-lead" data-en="I turn your needs into clear, easy-to-use web solutions.">بحوّل اللي محتاجه لحلول ويب واضحة وسهلة الاستخدام.</p>
         <div class="card-grid">
           <article class="card service-card">
             <h3 data-en="Frontend development">تطوير الواجهات الأمامية</h3>
-            <p data-en="Responsive pages and web apps that work well on every screen.">بناء صفحات وتطبيقات ويب سريعة التجاوب وتعمل بكفاءة على جميع الشاشات.</p>
+            <p data-en="Responsive pages and web apps that work well on every screen.">صفحات وتطبيقات ويب سريعة وتشتغل كويس على كل الشاشات.</p>
           </article>
           <article class="card service-card">
             <h3 data-en="UI design">تصميم واجهات المستخدم</h3>
-            <p data-en="Colour and layout choices for a comfortable, clear experience.">تنسيق الألوان والتخطيطات البصرية لتقديم تجربة استخدام مريحة وواضحة.</p>
+            <p data-en="Colour and layout choices for a comfortable, clear experience.">ألوان وتخطيطات مريحة للعين وواضحة في الاستخدام.</p>
           </article>
           <article class="card service-card">
             <h3 data-en="Turning ideas into software">تطوير البرمجيات والأفكار</h3>
-            <p data-en="Taking software ideas to finished, hosted web projects.">تحويل الأفكار البرمجية إلى مشاريع ويب متكاملة ومستضافة أونلاين.</p>
+            <p data-en="Taking software ideas to finished, hosted web projects.">بحوّل الفكرة لمشروع ويب شغّال ومنشور أونلاين.</p>
           </article>
         </div>
       </div>
@@ -959,7 +971,7 @@ html[dir=ltr] .hero-photo{left:auto;right:0}}
     <section class="section" id="contact">
       <div class="container">
         <p class="eyebrow" data-en="Let us talk">خلّينا نتواصل</p>
-        <h2 class="section-heading" data-en="Let us work together">دعنا نعمل معاً</h2>
+        <h2 class="section-heading" data-en="Let us work together">تعالى نشتغل مع بعض</h2>
         <p class="section-lead" data-en="Got an idea or a project? Send me a message.">عندك فكرة أو مشروع؟ ابعتلي رسالة.</p>
         <div class="contact-grid">
           <article class="panel">
@@ -1015,7 +1027,7 @@ html[dir=ltr] .hero-photo{left:auto;right:0}}
 <script type="application/json" id="photos-data">[]</script>
   <section class="closer" aria-label="ختام">
     <div class="container">
-      <p class="rv" data-en="Let's build something <em>memorable</em>">خلّينا نبني حاجة <em>تتفتكر</em></p>
+      <p class="rv" data-en="Let's build something <em>memorable</em>">خلّينا نبني حاجة <em>تفضل معاك</em></p>
       <a class="button button-primary rv" href="mailto:abdalhadymahmoud9@gmail.com" style="--d:.15s" data-en="Message me">ابعتلي رسالة</a>
     </div>
   </section>
