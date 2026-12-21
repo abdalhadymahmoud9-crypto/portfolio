@@ -146,8 +146,8 @@ export default function Contact({ lang }: { lang: Lang }) {
               <div>
                 <strong>{t('واتساب', 'WhatsApp')}</strong>
                 <span className="cc-hint">{t('ابدأ محادثة', 'Start a chat')}</span>
-                <a href="https://wa.me/201554336448" target="_blank" rel="noopener noreferrer" dir="ltr">
-                  +201554336448
+                <a href="https://wa.me/201099058532" target="_blank" rel="noopener noreferrer" dir="ltr">
+                  +201099058532
                 </a>
               </div>
             </article>

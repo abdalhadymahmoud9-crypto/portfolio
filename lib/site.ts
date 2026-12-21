@@ -19,7 +19,7 @@ export const SITE = {
     en: 'Abdalhady Mahmoud, front-end web developer and Baccalaureate student. I build simple, clear, fast web apps, and share my projects and certificates here.',
   },
   email: 'abdalhadymahmoud9@gmail.com',
-  phone: '+201554336448',
+  phone: '+201099058532',
   github: 'https://github.com/abdalhadymahmoud9-crypto',
   locale: { ar: 'ar_EG', en: 'en_US' },
   ogImage: '/img/og-1200x630.jpg',
