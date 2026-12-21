@@ -1590,9 +1590,10 @@ function loadFont(){var l=d.createElement('link');l.rel='stylesheet';l.href='htt
 if('requestIdleCallback' in window)requestIdleCallback(loadFont,{timeout:2500});else setTimeout(loadFont,1200);
 /* rotating roles */
 var hc=d.querySelector('.hero h1');
-if(hc){var rolesEN=['Frontend Developer','Baccalaureate Student'],rolesAR=['مطوّر واجهات أمامية','طالب بكالوريا'],roles=(document.documentElement.lang==='en'?rolesEN:rolesAR),p=d.createElement('p');p.className='roles';p.setAttribute('aria-hidden','true');
- p.innerHTML=roles.map(function(t,i){return '<span'+(i?'':' class="on"')+(/[A-Za-z]/.test(t)?' dir="ltr"':'')+'>'+t+'</span>'}).join('');hc.parentNode.insertBefore(p,hc);
- if(!reduce){var k=0,sp=p.children;setInterval(function(){sp[k].classList.remove('on');k=(k+1)%sp.length;sp[k].classList.add('on')},2300)}}
+if(hc){var rolesEN=['Frontend Developer','Baccalaureate Student'],rolesAR=['مطوّر واجهات أمامية','طالب بكالوريا'],p=d.createElement('p'),k=0;p.className='roles';p.setAttribute('aria-hidden','true');
+ function fillRoles(l){var r=(l==='en'?rolesEN:rolesAR);p.innerHTML=r.map(function(t,i){return '<span'+(i?'':' class="on"')+(/[A-Za-z]/.test(t)?' dir="ltr"':'')+'>'+t+'</span>'}).join('');k=0}
+ fillRoles(document.documentElement.lang);hc.parentNode.insertBefore(p,hc);window.__rolesLang=fillRoles;
+ if(!reduce){setInterval(function(){var sp=p.children;if(!sp.length)return;if(sp[k])sp[k].classList.remove('on');k=(k+1)%sp.length;sp[k].classList.add('on')},2300)}}
 /* staged reveals */
 var sel='.section-heading,.section-lead,.eyebrow,.panel,.card,.feat,.mini,.contact-card,.stat,.hero .button-row,.hero-description,.note,.more-title,.pg-board-box';
 var els=[].slice.call(d.querySelectorAll(sel));
@@ -1725,7 +1726,7 @@ function setLang(l,save){lang=l;root.lang=l;document.title=l==='en'?'Abdalhady M
  var _md=d.querySelector('meta[name="description"]'),_t=l==='en'?'Abdalhady Mahmoud | Front-End Developer':'عبد الهادي محمود | مطور واجهات أمامية',_ds=l==='en'?'Abdalhady Mahmoud, frontend web developer and Baccalaureate student. I build simple, clear, fast web apps, and share my projects and certificates here.':'عبد الهادي محمود، مطوّر واجهات أمامية وطالب بكالوريا. أبني تطبيقات ويب بسيطة وواضحة وسريعة، وأشارك هنا مشاريعي وشهاداتي.';
  if(_md)_md.setAttribute('content',_ds);
  [].forEach.call(d.querySelectorAll('meta[property="og:title"],meta[property="og:description"],meta[name="twitter:title"],meta[name="twitter:description"]'),function(m){var k=m.getAttribute('property')||m.getAttribute('name');m.setAttribute('content',/title/.test(k)?_t:_ds)});
- [].forEach.call(d.querySelectorAll('meta[property="og:locale"],meta[property="og:locale:alternate"]'),function(m){m.setAttribute('content',l==='en'?(m.getAttribute('property')==='og:locale'?'en_US':'ar_EG'):(m.getAttribute('property')==='og:locale'?'ar_EG':'en_US'))});root.dir=l==='en'?'ltr':'rtl';
+ [].forEach.call(d.querySelectorAll('meta[property="og:locale"],meta[property="og:locale:alternate"]'),function(m){m.setAttribute('content',l==='en'?(m.getAttribute('property')==='og:locale'?'en_US':'ar_EG'):(m.getAttribute('property')==='og:locale'?'ar_EG':'en_US'))});root.dir=l==='en'?'ltr':'rtl';try{if(window.__rolesLang)window.__rolesLang(l)}catch(e){}
  d.querySelectorAll('[data-en]').forEach(function(el){if(el.getAttribute('data-ar')===null)el.setAttribute('data-ar',el.innerHTML);el.innerHTML=l==='en'?el.getAttribute('data-en'):el.getAttribute('data-ar')});
  var lb=d.getElementById('lang-btn');if(lb){lb.textContent=l==='en'?'AR':'EN';lb.setAttribute('aria-label',l==='en'?'Switch to Arabic':'Switch to English')}
  var mn=d.getElementById('menu');if(mn)mn.setAttribute('aria-label',l==='en'?'Menu':'القائمة');
