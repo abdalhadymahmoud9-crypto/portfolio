@@ -48,6 +48,9 @@ export default function Projects({ lang }: { lang: Lang }) {
 <div className="mbody"><p className="mnote">{t("مفيش لقطة هنا: البوت شغّال جوه تليجرام، افتحه من اللينك تحت.","No screenshot here: the bot runs inside Telegram, open it from the link below.")}</p><div className="tags"><span className="tag">{t("بوت تليجرام","Telegram bot")}</span><span className="tag">{t("تخريج الأحاديث","Hadith grading")}</span></div><p>{t("بوت بيقولك درجة الحديث: تبعتله الحديث بالعامية أو بموضوع، يرجّعلك نصه بالتشكيل مع الراوي والكتاب والرقم ودرجته (صحيح/حسن/ضعيف) من المصدر، ولو مش متأكد يقولك إنه مش متأكد بدل ما يخترع.","A bot that tells you a hadith's grade: send it the hadith in plain words or by topic, and it returns the text with tashkeel, the narrator, the book, the number and its grade (sahih/hasan/daif) from the source. When it is not sure, it says so instead of inventing an answer.")}</p><p className="links"><a href="https://t.me/MizanHadithBot" target="_blank" rel="noopener noreferrer">{t("افتح البوت","Open the bot")}<span className="sr"> {t("ميزان الحديث","Mizan al-Hadith")}</span></a></p></div></details>
 
         </div>
+        <p className="links" style={{ marginTop: "22px", maxWidth: "440px" } as React.CSSProperties}>
+          <a href="/cases/">{t("دراسات حالة: إزاي كل مشروع اتبنى","Case studies: how each project was built")}<span className="sr"> {t("دراسات الحالة","Case studies")}</span></a>
+        </p>
       </div>
     </section>
     </>
