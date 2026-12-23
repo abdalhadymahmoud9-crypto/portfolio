@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-t-ar="بكالورياوي — بوت تليجرام" data-t-en="Baccaloriawy — Telegram bot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080A">
+<title>بكالورياوي — بوت تليجرام</title>
+<meta name="description" content="A Telegram bot for Egyptian Baccalaureate study: summaries, questions and revision, and it finds a lesson from its title.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="./" data-en="All case studies">&larr; كل الحالات</a><button id="lang" type="button">EN</button></div>
+
+<p class="eyebrow" data-en="Case study">صفحة حالة</p>
+<h1 data-en="Baccaloriawy">بكالورياوي</h1>
+<p class="lede" data-en="A Telegram bot for Egyptian Baccalaureate study: summaries, questions and revision, and it finds a lesson from its title.">بوت تليجرام لمذاكرة البكالوريا المصرية: ملخصات وأسئلة ومراجعة، وبيدلّك على الدرس من عنوانه.</p>
+<ul class="chips"><li>Python</li><li>Telegram Bot API</li><li>Zaker Ba2a content</li></ul>
+<div class="cta"><a class="btn" href="https://t.me/Bkaloryawy_bot" target="_blank" rel="noopener" data-en="Open the bot">افتح البوت</a></div>
+
+<section>
+<h2 data-en="The problem">المشكلة</h2>
+<p data-en="A student asks a curriculum question on WhatsApp or in a group, and the answer gets buried. The bot gives them a place to open any time without waiting for someone.">الطالب بيسأل سؤال في المنهج على واتساب أو في جروب، والرد بيضيع. البوت بيدّيه مكان يفتحه في أي وقت من غير ما يستنى حد.</p>
+</section>
+<section>
+<h2 data-en="What I built">اللي اتعمل</h2>
+<ul class="plain"><li data-en="Summaries, questions and revision for the curriculum, and the bot answers the student's questions.">ملخصات وأسئلة ومراجعة للمنهج، والبوت بيجاوب على أسئلة الطالب.</li><li data-en="It finds a lesson from its title, so the student does not have to remember where it sits in the platform.">بيلاقي الدرس من عنوانه، فمش لازم الطالب يفتكر مكانه في المنصة.</li><li data-en="It runs inside Telegram, so there is no app to install and no new account.">شغال جوه تليجرام، يعني مفيش تطبيق يتثبت ومفيش حساب جديد.</li></ul>
+</section>
+<section>
+<h2 data-en="One engineering detail">تفصيلة هندسية</h2>
+<p data-en="The bot is built on Zaker Ba2a's content, so a lesson or question fixed on the platform reaches the bot without being written twice.">البوت مبني على نفس محتوى ذاكر بقا، فأي درس أو سؤال بيتظبط في المنصة بيوصل للبوت من غير ما أكتبه مرتين.</p>
+</section>
+<section>
+<h2 data-en="Evidence">الأدلة</h2>
+<ul class="ev"><li data-en="The bot: <a href=&quot;https://t.me/Bkaloryawy_bot&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>t.me/Bkaloryawy_bot</a>">البوت: <a href="https://t.me/Bkaloryawy_bot" target="_blank" rel="noopener">t.me/Bkaloryawy_bot</a></li><li data-en="The bot's code is not published.">كود البوت مش منشور للعامة.</li></ul>
+<p class="note" data-en="No measured user or conversation count.">مفيش عدد مستخدمين أو محادثات مقاس.</p>
+</section>
+<section>
+<h2 data-en="Status">الحالة</h2>
+<p data-en="Live on Telegram.">شغال على تليجرام.</p>
+</section>
+<footer><span data-en="Abdalhady Mahmoud — front-end developer">عبدالهادي محمود — مطور واجهات أمامية</span><a class="back" href="../" data-en="Portfolio">البروتوفوليو</a></footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('lang');
+  btn.addEventListener('click',function(){
+    var toEn=document.documentElement.lang!=='en';
+    document.documentElement.lang=toEn?'en':'ar';
+    document.documentElement.dir=toEn?'ltr':'rtl';
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(!el.hasAttribute('data-ar')) el.setAttribute('data-ar',el.innerHTML);
+      el.innerHTML=toEn?el.getAttribute('data-en'):el.getAttribute('data-ar');
+    }
+    document.title=toEn?document.documentElement.dataset.tEn:document.documentElement.dataset.tAr;
+    btn.textContent=toEn?'العربية':'EN';
+  });
+})();
+</script>
+</body>
+</html>

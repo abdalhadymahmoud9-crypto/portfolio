@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-t-ar="مدرّب الكتابة — تطبيق تدريب" data-t-en="Typing Trainer — Training app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080A">
+<title>مدرّب الكتابة — تطبيق تدريب</title>
+<meta name="description" content="Arabic and English typing practice: a speed test, 12 finger lessons, and a staged course with a final test, all in the browser and offline.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="./" data-en="All case studies">&larr; كل الحالات</a><button id="lang" type="button">EN</button></div>
+
+<p class="eyebrow" data-en="Case study">صفحة حالة</p>
+<h1 data-en="Typing Trainer">مدرّب الكتابة</h1>
+<p class="lede" data-en="Arabic and English typing practice: a speed test, 12 finger lessons, and a staged course with a final test, all in the browser and offline.">مدرّب كتابة بالعربي والإنجليزي: اختبار سرعة، ١٢ درس أصابع، وكورس على مراحل بامتحان نهائي، كله شغال في المتصفح وأوفلاين.</p>
+<ul class="chips"><li>JavaScript</li><li>PWA</li><li>Service worker</li><li>Google sign-in (optional)</li></ul>
+<div class="cta"><a class="btn" href="https://abdalhady-typing-trainer.vercel.app/" target="_blank" rel="noopener" data-en="Open the trainer">افتح المدرّب</a><a class="btn ghost" href="https://github.com/abdalhadymahmoud9-crypto/typing-trainer" target="_blank" rel="noopener" data-en="Code">الكود</a></div>
+<figure class="shot"><img src="shots/typing-trainer.webp" alt="Typing Trainer" loading="lazy"><figcaption data-en="Typing Trainer: an Arabic 30-second speed test with a live counter.">مدرّب الكتابة: اختبار سرعة بالعربي، ٣٠ ثانية، وعدّاد مباشر.</figcaption></figure>
+<section>
+<h2 data-en="The problem">المشكلة</h2>
+<p data-en="Most typing sites are English only, and Arabic is measured badly in them because letters join and diacritics get typed. And a trainer should tell the truth about your speed, not one flattering number.">معظم مواقع تدريب الكتابة إنجليزية بس، والعربي فيها بيتحسب غلط لأن الحروف بتتصل والتشكيل بيتكتب. والمدرّب لازم يقول الحقيقة عن سرعتك، مش رقم واحد يبان حلو.</p>
+</section>
+<section>
+<h2 data-en="What I built">اللي اتعمل</h2>
+<ul class="plain"><li data-en="A speed test in Arabic or English, 30 or 60 seconds, with the word you are on kept in view; every run is saved and charted over your last 20 runs.">اختبار سرعة بالعربي أو الإنجليزي، ٣٠ أو ٦٠ ثانية، والكلمة اللي إنت فيها بتفضل في الشاشة، وكل محاولة بتتحفظ وبتتعرض في رسم بياني لآخر ٢٠ محاولة.</li><li data-en="Three speed figures instead of one: correct words only, net speed after mistakes, and character accuracy.">تلات أرقام للسرعة بدل رقم واحد: كلمات صح بس، وسرعة بعد الغلطات، ودقة الحروف.</li><li data-en="A steadiness score from 0 to 100 that measures how much your speed swings across your last three runs of the same language and length.">مقياس ثبات من ٠ لـ١٠٠ بيقيس قد إيه سرعتك بتتأرجح في آخر تلات محاولات بنفس اللغة والطول.</li><li data-en="12 finger lessons that teach the physical keyboard, and a staged course from the home row to a final test and an in-app completion certificate.">١٢ درس أصابع بيعلموك الكيبورد الحقيقي، وكورس على مراحل من صف الارتكاز لحد امتحان نهائي وشهادة إتمام داخل التطبيق.</li><li data-en="Works offline after the first load; progress is saved in the browser and syncs only if you sign in with Google.">بيشتغل أوفلاين بعد أول فتح، والتقدم بيتحفظ في المتصفح، وبيتزامن بس لو سجلت دخول بجوجل.</li></ul>
+</section>
+<section>
+<h2 data-en="One engineering detail">تفصيلة هندسية</h2>
+<p data-en="Speed and accuracy live in a separate file with its own tests, and diacritics are ignored in the comparison so Arabic is not penalised. The certificate only records that the course was finished inside the app, and it states that it is not accredited and does not prove a level.">حساب السرعة والدقة في ملف لوحده عليه اختبارات، والتشكيل بيتجاهل في المقارنة عشان العربي مايتظلمش. الشهادة بتسجل إتمام الكورس جوه التطبيق بس، ومكتوب عليها إنها مش معتمدة ومابتثبتش مستوى.</p>
+</section>
+<section>
+<h2 data-en="Evidence">الأدلة</h2>
+<ul class="ev"><li data-en="Live: <a href=&quot;https://abdalhady-typing-trainer.vercel.app/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>abdalhady-typing-trainer.vercel.app</a>">شغال: <a href="https://abdalhady-typing-trainer.vercel.app/" target="_blank" rel="noopener">abdalhady-typing-trainer.vercel.app</a></li><li data-en="Public repository: <a href=&quot;https://github.com/abdalhadymahmoud9-crypto/typing-trainer&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>github.com/abdalhadymahmoud9-crypto/typing-trainer</a>">المستودع عام: <a href="https://github.com/abdalhadymahmoud9-crypto/typing-trainer" target="_blank" rel="noopener">github.com/abdalhadymahmoud9-crypto/typing-trainer</a></li></ul>
+<p class="note" data-en="No measured user count, and no measured average improvement across users.">مفيش عدد مستخدمين مقاس، ومفيش أرقام تحسّن متوسطة مقاسة على مستخدمين.</p>
+</section>
+<section>
+<h2 data-en="Status">الحالة</h2>
+<p data-en="Live and published.">شغال ومنشور.</p>
+</section>
+<footer><span data-en="Abdalhady Mahmoud — front-end developer">عبدالهادي محمود — مطور واجهات أمامية</span><a class="back" href="../" data-en="Portfolio">البروتوفوليو</a></footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('lang');
+  btn.addEventListener('click',function(){
+    var toEn=document.documentElement.lang!=='en';
+    document.documentElement.lang=toEn?'en':'ar';
+    document.documentElement.dir=toEn?'ltr':'rtl';
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(!el.hasAttribute('data-ar')) el.setAttribute('data-ar',el.innerHTML);
+      el.innerHTML=toEn?el.getAttribute('data-en'):el.getAttribute('data-ar');
+    }
+    document.title=toEn?document.documentElement.dataset.tEn:document.documentElement.dataset.tAr;
+    btn.textContent=toEn?'العربية':'EN';
+  });
+})();
+</script>
+</body>
+</html>

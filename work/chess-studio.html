@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-t-ar="Chess Studio — تطبيق تحليل شطرنج" data-t-en="Chess Studio — Chess analysis app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080A">
+<title>Chess Studio — تطبيق تحليل شطرنج</title>
+<meta name="description" content="A browser app to step through a chess game move by move, analyse it with Stockfish, and get a full report in plain Arabic on every move.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="./" data-en="All case studies">&larr; كل الحالات</a><button id="lang" type="button">EN</button></div>
+
+<p class="eyebrow" data-en="Case study">صفحة حالة</p>
+<h1 data-en="Chess Studio">Chess Studio</h1>
+<p class="lede" data-en="A browser app to step through a chess game move by move, analyse it with Stockfish, and get a full report in plain Arabic on every move.">تطبيق ويب بتراجع بيه مباراة شطرنج نقلة بنقلة، وتحللها بمحرك Stockfish، وتاخد تقرير كامل بالعربي عن كل نقلة.</p>
+<ul class="chips"><li>JavaScript</li><li>Stockfish 19</li><li>Canvas/SVG board</li><li>PWA</li></ul>
+<div class="cta"><a class="btn" href="https://abdalhady-chess-studio.vercel.app/" target="_blank" rel="noopener" data-en="Open Chess Studio">افتح Chess Studio</a><a class="btn ghost" href="https://github.com/abdalhadymahmoud9-crypto/chess-replay" target="_blank" rel="noopener" data-en="Code">الكود</a></div>
+<figure class="shot"><img src="shots/chess-studio.webp" alt="Chess Studio" loading="lazy"><figcaption data-en="Chess Studio: analysing a Morphy game, with the move list and the board.">Chess Studio: تحليل مباراة Morphy، قائمة النقلات، والرقعة.</figcaption></figure>
+<section>
+<h2 data-en="The problem">المشكلة</h2>
+<p data-en="Chess analysis sites are powerful but mostly English, and they hand you numbers without explanation: a beginner does not know what a 200-centipawn mistake means. Chess Studio turns engine numbers into a readable Arabic report, and lets you play the engine or a friend on the same device.">مواقع تحليل الشطرنج قوية بس أغلبها إنجليزي وبتديك أرقام من غير شرح، والمبتدئ مش عارف يعني إيه «غلطة بفرق ٢٠٠ سنتي باون». Chess Studio بيحوّل أرقام المحرك لتقرير مفهوم بالعربي، ويخليك تلعب ضد المحرك أو ضد صاحبك على نفس الجهاز.</p>
+</section>
+<section>
+<h2 data-en="What I built">اللي اتعمل</h2>
+<ul class="plain"><li data-en="PGN review: paste a game, open a file with several games, or follow a share link, and step through move by move with your own notes on any move.">مراجعة PGN: لصق المباراة، أو فتح ملف فيه أكتر من مباراة، أو لينك مشاركة، والتنقل نقلة بنقلة مع ملاحظاتك على أي نقلة.</li><li data-en="Whole-game analysis with Stockfish 19: every move gets a label and a plain-Arabic explanation built from the engine's numbers, and the game gets a report.">تحليل المباراة كلها بـStockfish 19: كل نقلة بتاخد تصنيف، وشرح عربي مبني على أرقام المحرك، والمباراة بتاخد تقرير.</li><li data-en="A report with each side's accuracy, average centipawn loss, blunders and mistakes, average loss by phase (opening, middlegame, endgame), and an evaluation graph you can click to jump to any move.">تقرير فيه دقة كل لاعب، ومتوسط خسارة السنتی باون، والغلطات والأخطاء، ومتوسط الخسارة في كل مرحلة (افتتاح، وسط، نهاية)، ورسم بياني للتقييم بيتنقل لأي نقلة.</li><li data-en="Play a friend on the same device, or the computer at three levels, with optional live evaluation.">لعب ضد صاحبك على نفس الجهاز، أو ضد الكمبيوتر بثلاث مستويات، مع تقييم مباشر اختياري.</li><li data-en="Export the PGN with your notes as comments, copy the FEN, or copy a link that reopens the exact game.">تصدير PGN مع ملاحظاتك كتعليقات، أو نسخ FEN، أو لينك بيفتح نفس المباراة بالظبط.</li><li data-en="A rules engine written from scratch inside the project: castling, en passant, promotion, check, checkmate, stalemate, threefold repetition.">محرك قواعد مكتوب من الأول جوه المشروع: التبييت، الأخذ بالتجاوز، الترقية، كش، كش مات، تعادل، ثلاثية التكرار.</li></ul>
+</section>
+<section>
+<h2 data-en="One engineering detail">تفصيلة هندسية</h2>
+<p data-en="The explanation is not written by a language model: it is generated from the engine's own numbers, so it cannot claim something the engine does not say. The engine downloads only when you press analyse, not when the page loads.">الشرح مش من نموذج لغوي: بيتولد من أرقام المحرك نفسها، عشان مايقولش حاجة المحرك مش بيقولها. والمحرك نفسه بيتحمّل لما تضغط تحليل بس، مش مع فتح الصفحة.</p>
+</section>
+<section>
+<h2 data-en="Evidence">الأدلة</h2>
+<ul class="ev"><li data-en="Live: <a href=&quot;https://abdalhady-chess-studio.vercel.app/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>abdalhady-chess-studio.vercel.app</a>">شغال: <a href="https://abdalhady-chess-studio.vercel.app/" target="_blank" rel="noopener">abdalhady-chess-studio.vercel.app</a></li><li data-en="Public repository: <a href=&quot;https://github.com/abdalhadymahmoud9-crypto/chess-replay&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>github.com/abdalhadymahmoud9-crypto/chess-replay</a>">المستودع عام: <a href="https://github.com/abdalhadymahmoud9-crypto/chess-replay" target="_blank" rel="noopener">github.com/abdalhadymahmoud9-crypto/chess-replay</a></li><li data-en="The portfolio version runs five minutes per player against full-strength Stockfish, and a winner gets 25% off my services.">اللعبة في البروتوفوليو بخمس دقايق لكل لاعب وضد Stockfish بأقصى قوته، والفايز بياخد خصم ٢٥٪ على خدماتي.</li></ul>
+<p class="note" data-en="No measured user count and no measured number of games analysed.">مفيش عدد مستخدمين ولا عدد مباريات محللة مقاس.</p>
+</section>
+<section>
+<h2 data-en="Status">الحالة</h2>
+<p data-en="Live and published.">شغال ومنشور.</p>
+</section>
+<footer><span data-en="Abdalhady Mahmoud — front-end developer">عبدالهادي محمود — مطور واجهات أمامية</span><a class="back" href="../" data-en="Portfolio">البروتوفوليو</a></footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('lang');
+  btn.addEventListener('click',function(){
+    var toEn=document.documentElement.lang!=='en';
+    document.documentElement.lang=toEn?'en':'ar';
+    document.documentElement.dir=toEn?'ltr':'rtl';
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(!el.hasAttribute('data-ar')) el.setAttribute('data-ar',el.innerHTML);
+      el.innerHTML=toEn?el.getAttribute('data-en'):el.getAttribute('data-ar');
+    }
+    document.title=toEn?document.documentElement.dataset.tEn:document.documentElement.dataset.tAr;
+    btn.textContent=toEn?'العربية':'EN';
+  });
+})();
+</script>
+</body>
+</html>
