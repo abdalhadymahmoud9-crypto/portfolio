@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-t-ar="وِرد — تطبيق أندرويد" data-t-en="Wird — Android app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080A">
+<title>وِرد — تطبيق أندرويد</title>
+<meta name="description" content="An Android app for memorising the Quran, built on one idea: a small fixed portion you see again and again until you say you have it.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="index.html" data-en="All case studies">&larr; كل الحالات</a><button id="lang" type="button">EN</button></div>
+
+<p class="eyebrow" data-en="Case study">صفحة حالة</p>
+<h1 data-en="Wird">وِرد</h1>
+<p class="lede" data-en="An Android app for memorising the Quran, built on one idea: a small fixed portion you see again and again until you say you have it.">تطبيق أندرويد لحفظ القرآن، مبني على فكرة واحدة: ورد صغير ثابت بتشوفه كل يوم لحد ما تقول إنك حفظته.</p>
+<ul class="chips"><li>Android</li><li>Kotlin/Java</li><li>Local storage</li></ul>
+<div class="cta"><a class="btn ghost" href="https://github.com/abdalhadymahmoud9-crypto/wird" target="_blank" rel="noopener" data-en="Code">الكود</a></div>
+
+<section>
+<h2 data-en="The problem">المشكلة</h2>
+<p data-en="Memorisation apps split pages and open a whole page, so someone with two minutes gets pulled in and closes it. Wird reverses it: a portion the size of Al-Fatiha, but you see all of it every time.">تطبيقات الحفظ بتقسّم الصفحات وتفتح لك صفحة كاملة، فاللي بيفتح التطبيق دقيقتين بينسحب ويقفل. وِرد بيعكس الاتجاه: جزء صغير بحجم الفاتحة، بس بتشوفه كله في كل مرة.</p>
+</section>
+<section>
+<h2 data-en="What I built">اللي اتعمل</h2>
+<ul class="plain"><li data-en="The daily portion is the size of Al-Fatiha: seven ayat, about 29 words, taken in order from the mushaf and derived from the day, so it changes only when the day changes.">الورد اليومي بحجم سورة الفاتحة: سبع آيات، حوالي ٢٩ كلمة، من المصحف بالترتيب، وبيتحسب من اليوم فمابيتغيرش غير لما اليوم يتغير.</li><li data-en="You see the whole portion on every open, with the bookmark saved, so closing and reopening picks up where you were.">بتشوف الورد كله في كل فتحة، والفاصل محفوظ، فالقفل والفتح بيكمل من نفس المكان.</li><li data-en="Every open records one pass, and nothing advances by itself.">كل فتحة بتسجل مرور، ومفيش حاجة بتتقدم لوحدها.</li><li data-en="You decide: the button «الورد دا أنا حافظه، هات اللي بعده» records the portion as memorised and brings the next one immediately.">إنت اللي بتقرر: زر «الورد دا أنا حافظه، هات اللي بعده» بيسجل الورد محفوظ وبيجيب اللي بعده على طول.</li><li data-en="An optional guard: the app can sit over a chosen app (the clock or the calculator, for example) and show the day's portion before you use it.">حارس اختياري: التطبيق يقدر يقعد فوق تطبيق تختاره إنت (الساعة أو الحاسبة مثلًا) ويعرض ورد اليوم قبل ما تستخدمه.</li></ul>
+</section>
+<section>
+<h2 data-en="One engineering detail">تفصيلة هندسية</h2>
+<p data-en="The core design decision is that the app never pushes: no loss counter, no guilt notification. The only thing that moves the portion forward is a tap you make yourself, or a new day.">القرار التصميمي الأساسي إن التطبيق مش بيدفعك: مفيش عدّاد خسارة ولا إشعار تأنيب. الحاجة الوحيدة اللي بتقدم الورد هي ضغطة إنت بتضغطها، أو يوم جديد.</p>
+</section>
+<section>
+<h2 data-en="Evidence">الأدلة</h2>
+<ul class="ev"><li data-en="Public repository: <a href=&quot;https://github.com/abdalhadymahmoud9-crypto/wird&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>github.com/abdalhadymahmoud9-crypto/wird</a>">المستودع عام: <a href="https://github.com/abdalhadymahmoud9-crypto/wird" target="_blank" rel="noopener">github.com/abdalhadymahmoud9-crypto/wird</a></li><li data-en="There is no Google Play listing and no public download link at the time of writing.">مفيش نسخة منشورة على Google Play ولا لينك تحميل عام وقت المراجعة.</li></ul>
+<p class="note" data-en="No measured user count; the app is currently used personally by its author.">مفيش عدد مستخدمين مقاس، والتطبيق بيستخدمه صاحبه شخصيًا في الوقت الحالي.</p>
+</section>
+<section>
+<h2 data-en="Status">الحالة</h2>
+<p data-en="Working on Android, with no published download.">شغال على أندرويد، ومفيش نسخة منشورة للتحميل.</p>
+</section>
+<footer><span data-en="Abdalhady Mahmoud — front-end developer">عبدالهادي محمود — مطور واجهات أمامية</span><a class="back" href="../" data-en="Portfolio">البروتوفوليو</a></footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('lang');
+  btn.addEventListener('click',function(){
+    var toEn=document.documentElement.lang!=='en';
+    document.documentElement.lang=toEn?'en':'ar';
+    document.documentElement.dir=toEn?'ltr':'rtl';
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(!el.hasAttribute('data-ar')) el.setAttribute('data-ar',el.innerHTML);
+      el.innerHTML=toEn?el.getAttribute('data-en'):el.getAttribute('data-ar');
+    }
+    document.title=toEn?document.documentElement.dataset.tEn:document.documentElement.dataset.tAr;
+    btn.textContent=toEn?'العربية':'EN';
+  });
+})();
+</script>
+</body>
+</html>

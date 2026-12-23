@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-t-ar="أوّاب — تطبيق موبايل وويب" data-t-en="Awwab — Mobile + web app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080A">
+<title>أوّاب — تطبيق موبايل وويب</title>
+<meta name="description" content="A Muslim companion app that puts prayer, adhkar, the Quran and daily tasks in one place, from a single Flutter codebase that ships a web build and an Android build.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="index.html" data-en="All case studies">&larr; كل الحالات</a><button id="lang" type="button">EN</button></div>
+
+<p class="eyebrow" data-en="Case study">صفحة حالة</p>
+<h1 data-en="Awwab">أوّاب</h1>
+<p class="lede" data-en="A Muslim companion app that puts prayer, adhkar, the Quran and daily tasks in one place, from a single Flutter codebase that ships a web build and an Android build.">تطبيق مسلم بيجمع الصلاة والأذكار والمصحف والمهام في مكان واحد، بكود Flutter واحد بيطلع نسخة ويب ونسخة أندرويد.</p>
+<ul class="chips"><li>Flutter</li><li>Firebase</li><li>Cloudflare Workers</li><li>Gemini</li><li>Android VpnService</li></ul>
+<div class="cta"><a class="btn" href="https://awwabapp.web.app" target="_blank" rel="noopener" data-en="Open the app">افتح التطبيق</a></div>
+<figure class="shot"><img src="shots/shot-awwab.webp" alt="Awwab" loading="lazy"><figcaption data-en="Awwab's opening screen in the browser: choose the web build or the Android build.">شاشة فتح أوّاب في المتصفح: تختار بين نسخة الويب ونسخة أندرويد.</figcaption></figure>
+<section>
+<h2 data-en="The problem">المشكلة</h2>
+<p data-en="A Muslim's daily tools are scattered across four apps: one for prayer times, one for adhkar, one for tasks, one for the Quran. Awwab puts them in one place, and it is named after returning: it does not punish you for stopping, it brings you back.">أدوات المسلم اليومية مبعترة: تطبيق للمواقيت، وتاني للأذكار، وتالت للمهام، ورابع للمصحف، والمستخدم بينتقل بينهم وبيغيب عن روتينه. أوّاب بيحاول يجمّعهم في مكان واحد، واسمه من الرجوع: التطبيق مش بيعاقبك لما توقف، بيرجّعك.</p>
+</section>
+<section>
+<h2 data-en="What I built">اللي اتعمل</h2>
+<ul class="plain"><li data-en="Prayer times computed on the device with no internet, using the Egyptian General Authority method (Fajr 19.5, Isha 17.5) and the Shafi'i asr.">مواقيت محسوبة على الجهاز من غير إنترنت، بطريقة الهيئة المصرية العامة للمساحة (فجر ١٩٫٥، عشاء ١٧٫٥) وعصر الشافعي.</li><li data-en="Adhan and adhkar notifications scheduled on Android seven days ahead.">أذان وأذكار مجدولة على أندرويد لسبعة أيام قدام.</li><li data-en="The Uthmani Quran text with surah data, in Cairo and Amiri Quran typefaces.">نص المصحف العثماني وبيانات السور، بخطوط Cairo و Amiri Quran.</li><li data-en="Firebase sync per user, while private keys such as the recovery log, the reset day and the assistant key never leave the device.">مزامنة Firebase لكل مستخدم لوحده، ومفاتيح خصوصية زي سجل التعافي ويوم إعادة البداية ومفتاح المساعد مبتطلعش للسيرفر.</li><li data-en="The assistant is called through a Cloudflare Worker proxy so the model key is never inside the app.">المساعد الذكي بيتنادى من ورا وسيط Cloudflare Worker، عشان مفتاح الموديل مايبقاش جوه التطبيق.</li><li data-en="An optional Android DNS filter (VpnService) you can start and pause whenever you want.">فلتر DNS اختياري على أندرويد (VpnService) بيتشغّل ويوقف وقت ما تحب.</li></ul>
+</section>
+<section>
+<h2 data-en="One engineering detail">تفصيلة هندسية</h2>
+<p data-en="Privacy is separated from sync by design: state syncs under the user's own path, while the recovery log, reset day and assistant key stay local, and Firestore rules let a user read only their own data.">الخصوصية مفصولة عن المزامنة بالتصميم: الحالة بتتزامن تحت مسار المستخدم، لكن سجل التعافي ويوم إعادة البداية ومفتاح المساعد مفاتيح محلية، وقواعد Firestore بتسمح للمستخدم بقراءة بياناته بس.</p>
+</section>
+<section>
+<h2 data-en="Evidence">الأدلة</h2>
+<ul class="ev"><li data-en="The live build answers 200 and opens straight in the browser, checked 23 December 2026: <a href=&quot;https://awwabapp.web.app&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>awwabapp.web.app</a>">النسخة الحية بترد ٢٠٠ وتفتح على طول في المتصفح — اتأكدت ٢٣ ديسمبر ٢٠٢٦: <a href="https://awwabapp.web.app" target="_blank" rel="noopener">awwabapp.web.app</a></li><li data-en="The code lives in a private GitHub repository, so it is not publicly readable.">الكود في ريبو خاص على GitHub، يعني مش متاح للاطلاع العام.</li><li data-en="The landing page offers a direct Android (APK) download from the site itself; there is no Google Play listing.">الصفحة الأولى فيها زر لتحميل نسخة أندرويد (APK) مباشرة من نفس الموقع؛ مفيش نشر على Google Play.</li></ul>
+<p class="note" data-en="No measured user count and no measured performance numbers: the app is used personally and is still being built, and that is stated as a fact, not a number.">مفيش عدد مستخدمين مقاس، ومفيش أرقام أداء مقاسة: التطبيق مستخدم شخصيًا وبيتطور، ودي حقيقة مش رقم.</p>
+</section>
+<section>
+<h2 data-en="Status">الحالة</h2>
+<p data-en="Live on the web and on Android, still under active development.">شغال على الويب وعلى أندرويد، وبيتطور باستمرار.</p>
+</section>
+<footer><span data-en="Abdalhady Mahmoud — front-end developer">عبدالهادي محمود — مطور واجهات أمامية</span><a class="back" href="../" data-en="Portfolio">البروتوفوليو</a></footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('lang');
+  btn.addEventListener('click',function(){
+    var toEn=document.documentElement.lang!=='en';
+    document.documentElement.lang=toEn?'en':'ar';
+    document.documentElement.dir=toEn?'ltr':'rtl';
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(!el.hasAttribute('data-ar')) el.setAttribute('data-ar',el.innerHTML);
+      el.innerHTML=toEn?el.getAttribute('data-en'):el.getAttribute('data-ar');
+    }
+    document.title=toEn?document.documentElement.dataset.tEn:document.documentElement.dataset.tAr;
+    btn.textContent=toEn?'العربية':'EN';
+  });
+})();
+</script>
+</body>
+</html>

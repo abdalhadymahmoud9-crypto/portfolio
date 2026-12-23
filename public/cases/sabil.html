@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-t-ar="سبيل — مساعد بحث بالذكاء الاصطناعي" data-t-en="Sabil — AI research assistant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080A">
+<title>سبيل — مساعد بحث بالذكاء الاصطناعي</title>
+<meta name="description" content="An Islamic research assistant that answers from retrieved Shamela passages, cites book, volume, page and link for every quote, and says plainly when the retrieved sources do not an">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="index.html" data-en="All case studies">&larr; كل الحالات</a><button id="lang" type="button">EN</button></div>
+
+<p class="eyebrow" data-en="Case study">صفحة حالة</p>
+<h1 data-en="Sabil">سبيل</h1>
+<p class="lede" data-en="An Islamic research assistant that answers from retrieved Shamela passages, cites book, volume, page and link for every quote, and says plainly when the retrieved sources do not answer the question.">مساعد بحث شرعي بيجاوب من نصوص المكتبة الشاملة، وبيوثّق كل نقلة بكتاب ومجلد وصفحة ورابط، ولو المصادر اللي رجعتش جاوبت السؤال بيقول كده بدل ما يخترع.</p>
+<ul class="chips"><li>React</li><li>TypeScript</li><li>Express</li><li>Gemini</li><li>Vercel</li><li>Vitest</li></ul>
+<div class="cta"><a class="btn" href="https://abdalhady-sabil.vercel.app" target="_blank" rel="noopener" data-en="Open Sabil">افتح سبيل</a><a class="btn ghost" href="https://github.com/abdalhadymahmoud9-crypto/sabil" target="_blank" rel="noopener" data-en="Code">الكود</a></div>
+<figure class="shot"><img src="shots/shot-sabil.webp" alt="Sabil" loading="lazy"><figcaption data-en="Sabil in use: the categories, suggested questions and the question box.">سبيل في الاستخدام: أقسام، أسئلة مقترحة، ومربع السؤال.</figcaption></figure>
+<section>
+<h2 data-en="The problem">المشكلة</h2>
+<p data-en="Any language model can write «Ibn Kathir said…» without ever seeing Ibn Kathir. In religious matters that is not a small error: it attributes words to God, to His Prophet and to scholars. Sabil is built on one rule: no sentence attributed to a source appears unless that text exists in the passage retrieved in the same request.">أي نموذج لغوي بيعرف يكتب «قال ابن كثير…» وهو مش شايف ابن كثير. في مسائل الدين ده مش غلطة صغيرة: ده نسبة كلام لله ورسوله وللعلماء. سبيل مبني على قاعدة واحدة: مفيش جملة منسوبة لمصدر تظهر للمستخدم غير لو النص موجود فعلًا في الفقرة اللي اتجابت في نفس الطلب.</p>
+</section>
+<section>
+<h2 data-en="What I built">اللي اتعمل</h2>
+<ul class="plain"><li data-en="Egyptian-dialect questions expand into fiqh terms through a fixed dictionary with no model call, so search keeps working even if the model fails.">توسيع السؤال بالعامية المصرية لمصطلحات فقهية بقاموس ثابت من غير أي نداء موديل، فالبحث بيفضل شغال حتى لو الموديل وقع.</li><li data-en="Text retrieval from the Shamela library with an 8-second limit per attempt, and several attempts with alternative keywords and titles.">استرجاع نصي من المكتبة الشاملة بحد زمني ٨ ثواني للمحاولة، ومحاولات متعددة بكلمات وعناوين بديلة.</li><li data-en="Relevance filtering: a passage reaches the user only if it shares at least two keywords with the question.">تصفية صلة: الفقرة ماتوصلش للمستخدم غير لو اشتركت في كلمتين مفتاحيتين على الأقل مع السؤال.</li><li data-en="Tests for the citation rules, an evaluation set, and CI on the repository.">اختبارات لقواعد التوثيق، ومجموعة تقييم، وCI على المستودع.</li><li data-en="A fully RTL Arabic interface, sections for aqeedah, purification, prayer and zakat, and saved conversations.">واجهة عربية RTL بالكامل، وأقسام للعقيدة والطهارة والصلاة والزكاة، ومحادثات محفوظة.</li></ul>
+</section>
+<section>
+<h2 data-en="One engineering detail">تفصيلة هندسية</h2>
+<p data-en="The hard part was citation, not generation: every quotation has to match a passage present in that request's retrieval result, which makes an error visible before it reaches the user.">أصعب جزء كان التوثيق مش التوليد: كل استشهاد لازم يتطابق مع فقرة موجودة في نتيجة الاسترجاع لنفس الطلب، وده اللي بيخلي الخطأ يبان قبل ما يوصل للمستخدم.</p>
+</section>
+<section>
+<h2 data-en="Evidence">الأدلة</h2>
+<ul class="ev"><li data-en="Live: <a href=&quot;https://abdalhady-sabil.vercel.app&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>abdalhady-sabil.vercel.app</a>">الموقع شغال: <a href="https://abdalhady-sabil.vercel.app" target="_blank" rel="noopener">abdalhady-sabil.vercel.app</a></li><li data-en="Public repository: <a href=&quot;https://github.com/abdalhadymahmoud9-crypto/sabil&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>github.com/abdalhadymahmoud9-crypto/sabil</a>, with two merged pull requests: the Vercel deploy adapter, and the tested citation rules with the evaluation set and CI.">المستودع عام: <a href="https://github.com/abdalhadymahmoud9-crypto/sabil" target="_blank" rel="noopener">github.com/abdalhadymahmoud9-crypto/sabil</a> — فيه Pull Requestين مدموجين: واحد للنشر على Vercel وواحد لقواعد التوثيق المختبرة ومجموعة التقييم والـCI.</li></ul>
+<p class="note" data-en="No measured user count and no published accuracy figure on a public evaluation set. It is a research tool, not a fatwa authority, and the site says so to the user.">مفيش عدد مستخدمين مقاس ولا دقة مقاسة على مجموعة تقييم عامة. ودي أداة بحث مش جهة فتوى، والموقع نفسه بيقول ده للمستخدم.</p>
+</section>
+<section>
+<h2 data-en="Status">الحالة</h2>
+<p data-en="Live and published.">شغال ومنشور.</p>
+</section>
+<footer><span data-en="Abdalhady Mahmoud — front-end developer">عبدالهادي محمود — مطور واجهات أمامية</span><a class="back" href="../" data-en="Portfolio">البروتوفوليو</a></footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('lang');
+  btn.addEventListener('click',function(){
+    var toEn=document.documentElement.lang!=='en';
+    document.documentElement.lang=toEn?'en':'ar';
+    document.documentElement.dir=toEn?'ltr':'rtl';
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(!el.hasAttribute('data-ar')) el.setAttribute('data-ar',el.innerHTML);
+      el.innerHTML=toEn?el.getAttribute('data-en'):el.getAttribute('data-ar');
+    }
+    document.title=toEn?document.documentElement.dataset.tEn:document.documentElement.dataset.tAr;
+    btn.textContent=toEn?'العربية':'EN';
+  });
+})();
+</script>
+</body>
+</html>

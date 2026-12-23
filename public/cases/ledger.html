@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-t-ar="Ledger — تطبيق مصاريف" data-t-en="Ledger — Expense tracker">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080A">
+<title>Ledger — تطبيق مصاريف</title>
+<meta name="description" content="A small expense tracker: add an expense with its category, set a monthly budget, and see what is left in the month as of today.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="index.html" data-en="All case studies">&larr; كل الحالات</a><button id="lang" type="button">EN</button></div>
+
+<p class="eyebrow" data-en="Case study">صفحة حالة</p>
+<h1 data-en="Ledger">Ledger</h1>
+<p class="lede" data-en="A small expense tracker: add an expense with its category, set a monthly budget, and see what is left in the month as of today.">متتبع مصاريف صغير: تسجل المصروف بفئته، تحدد ميزانية شهرية، وتشوف فاضل لك قد إيه النهارده في الشهر.</p>
+<ul class="chips"><li>JavaScript</li><li>Node test runner</li><li>Firebase Auth + Firestore (optional)</li></ul>
+<div class="cta"><a class="btn" href="https://abdalhady-ledger.vercel.app/" target="_blank" rel="noopener" data-en="Open Ledger">افتح Ledger</a><a class="btn ghost" href="https://github.com/abdalhadymahmoud9-crypto/expense-tracker" target="_blank" rel="noopener" data-en="Code">الكود</a></div>
+<figure class="shot"><img src="shots/shot-ledger.webp" alt="Ledger" loading="lazy"><figcaption data-en="Ledger: the expense book, the monthly budget and the daily average.">Ledger: دفتر المصاريف وميزانية الشهر والمعدل اليومي.</figcaption></figure>
+<section>
+<h2 data-en="The problem">المشكلة</h2>
+<p data-en="Most expense apps are either heavy or demand an account. I wanted something I open, log an expense in, and see what is left this month within a second, with optional sync between devices.">أغلب تطبيقات المصاريف إما ضخمة أو بتطلب حساب. أنا عايز حاجة أفتحها، أكتب المصروف، وأشوف المتبقي في الشهر في ثانية — وأحيانًا أزامنها بين جهازين.</p>
+</section>
+<section>
+<h2 data-en="What I built">اللي اتعمل</h2>
+<ul class="plain"><li data-en="Log an expense with a category and a note, set a monthly budget, and see spending per category.">تسجيل المصروف بفئة وملاحظة، وتحديد ميزانية شهرية، وعرض المصاريف لكل فئة.</li><li data-en="A budget meter that turns green, amber at 80% and red when you go over, with a daily average.">مؤشر ميزانية بيتحول أخضر، وأصفر عند ٨٠٪، وأحمر لما تتعدى، مع متوسط يومي.</li><li data-en="Amounts are in Egyptian pounds stored as integer piasters, so 0.1 + 0.2 is exactly 0.30.">المبالغ بالجنيه المصري ومخزنة كقروش صحيحة، فـ٠٫١ زائد ٠٫٢ بيساوي ٠٫٣٠ بالظبط.</li><li data-en="Optional Google sign-in for sync, scoped to your own account with owner-only rules, merging changes instead of overwriting them.">تسجيل دخول Google اختياري للمزامنة، وبيزامن حسابك لوحده بقواعد مالك فقط، ويدمج التغييرات بدل ما يكتب فوقها.</li><li data-en="Tests for the money maths, month filtering, budget states and the daily average.">اختبارات لمنطق الفلوس والفلترة بالشهر وحالات الميزانية والمتوسط اليومي.</li></ul>
+</section>
+<section>
+<h2 data-en="One engineering detail">تفصيلة هندسية</h2>
+<p data-en="Money is never a float: every amount is stored as integer piasters, and the logic lives in its own tested file. That prevents the 0.30000000000000004 error expense apps show.">الفلوس مش بتتحسب بـfloat: كل مبلغ بيتخزن كقروش صحيحة، والمنطق في ملف منفصل عليه اختبارات. ده اللي بيمنع غلطة ٠٫٣٠٠٠٠٠٠٠٠٠٠٠٠٤ اللي بتظهر في تطبيقات المصاريف.</p>
+</section>
+<section>
+<h2 data-en="Evidence">الأدلة</h2>
+<ul class="ev"><li data-en="Live: <a href=&quot;https://abdalhady-ledger.vercel.app/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>abdalhady-ledger.vercel.app</a>">شغال: <a href="https://abdalhady-ledger.vercel.app/" target="_blank" rel="noopener">abdalhady-ledger.vercel.app</a></li><li data-en="Public repository: <a href=&quot;https://github.com/abdalhadymahmoud9-crypto/expense-tracker&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>github.com/abdalhadymahmoud9-crypto/expense-tracker</a>">المستودع عام: <a href="https://github.com/abdalhadymahmoud9-crypto/expense-tracker" target="_blank" rel="noopener">github.com/abdalhadymahmoud9-crypto/expense-tracker</a></li><li data-en="Sync was checked in one browser profile and one Google account, not across two devices, and the README says so.">المزامنة اتجربت في بروفايل متصفح واحد وحساب Google واحد، مش بين جهازين — مكتوب كده في الـREADME.</li></ul>
+<p class="note" data-en="No export, one currency, and fixed categories. No measured user count.">مفيش تصدير، وعملة واحدة، والفئات ثابتة. مفيش عدد مستخدمين مقاس.</p>
+</section>
+<section>
+<h2 data-en="Status">الحالة</h2>
+<p data-en="Live and published.">شغال ومنشور.</p>
+</section>
+<footer><span data-en="Abdalhady Mahmoud — front-end developer">عبدالهادي محمود — مطور واجهات أمامية</span><a class="back" href="../" data-en="Portfolio">البروتوفوليو</a></footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('lang');
+  btn.addEventListener('click',function(){
+    var toEn=document.documentElement.lang!=='en';
+    document.documentElement.lang=toEn?'en':'ar';
+    document.documentElement.dir=toEn?'ltr':'rtl';
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(!el.hasAttribute('data-ar')) el.setAttribute('data-ar',el.innerHTML);
+      el.innerHTML=toEn?el.getAttribute('data-en'):el.getAttribute('data-ar');
+    }
+    document.title=toEn?document.documentElement.dataset.tEn:document.documentElement.dataset.tAr;
+    btn.textContent=toEn?'العربية':'EN';
+  });
+})();
+</script>
+</body>
+</html>
