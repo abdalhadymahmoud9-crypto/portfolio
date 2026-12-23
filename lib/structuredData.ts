@@ -5,14 +5,11 @@ const PUBLISHED = [
   { name: 'Awwab', url: 'https://awwabapp.web.app', category: 'LifestyleApplication' },
   { name: 'MSLM OS', url: 'https://mslm-os.vercel.app/', category: 'DeveloperApplication' },
   { name: 'Sabil', url: 'https://abdalhady-sabil.vercel.app', category: 'EducationalApplication' },
+  { name: 'Hypnagogia', url: 'https://hypnagogia.web.app/', category: 'GameApplication' },
   { name: 'Chess Studio', url: 'https://abdalhady-chess-studio.vercel.app/', category: 'GameApplication' },
   { name: 'Typing Trainer', url: 'https://abdalhady-typing-trainer.vercel.app/', category: 'EducationalApplication' },
   { name: 'Focus Desk', url: 'https://abdalhady-focus-desk.vercel.app/', category: 'ProductivityApplication' },
-  { name: 'Daily Planner', url: 'https://abdalhady-planner.vercel.app/', category: 'ProductivityApplication' },
   { name: 'Ledger', url: 'https://abdalhady-ledger.vercel.app/', category: 'FinanceApplication' },
-  { name: 'Pulse Analysis', url: 'https://abdalhady-pulse-analysis.vercel.app/', category: 'HealthApplication' },
-  { name: 'Flashcards', url: 'https://abdalhady-flashcards.vercel.app/', category: 'EducationalApplication' },
-  { name: 'Habit Tracker', url: 'https://abdalhady-habits.vercel.app/', category: 'ProductivityApplication' },
   { name: 'Waei Akhdar', url: 'https://wa3iakhdar.vercel.app', category: 'EducationalApplication' },
 ];
 

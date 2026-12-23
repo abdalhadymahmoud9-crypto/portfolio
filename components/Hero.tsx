@@ -17,7 +17,7 @@ export default function Hero({ lang }: { lang: Lang }) {
         <a className="button button-secondary" href="#contact">{t("تواصل معي","Contact me")}</a>
         <a className="button button-secondary button-cv" href={t("/abdalhady-khafaga-cv-ar.pdf","/abdalhady-khafaga-cv.pdf")} download>{t("تحميل السيرة","Download CV")}</a>
       </div>
-      <div className="stats" aria-label={t("ملخص","Summary")}><div className="stat"><b>16</b><span>{t("مشروع (منهم ٣ قيد التطوير)","projects (3 in development)")}</span></div><div className="stat"><b>11</b><span>{t("تطبيقات ويب منشورة","published web apps")}</span></div></div><figure className="hero-photo"><picture><source type="image/webp" srcSet="/img/portrait-480.webp 480w, /img/portrait-800.webp 800w" sizes="(min-width:1000px) 340px, 78vw" /><img src="/img/portrait-480.jpg" srcSet="/img/portrait-480.jpg 480w, /img/portrait-800.jpg 800w" sizes="(min-width:1000px) 340px, 78vw" width="480" height="715" alt="Abdalhady Mahmoud" decoding="async" /></picture></figure>
+      <div className="stats" aria-label={t("ملخص","Summary")}><div className="stat"><b>13</b><span>{t("مشروع (منهم ٣ قيد التطوير)","projects (3 in development)")}</span></div><div className="stat"><b>9</b><span>{t("تطبيقات ويب منشورة","published web apps")}</span></div></div><figure className="hero-photo"><picture><source type="image/webp" srcSet="/img/portrait-480.webp 480w, /img/portrait-800.webp 800w" sizes="(min-width:1000px) 340px, 78vw" /><img src="/img/portrait-480.jpg" srcSet="/img/portrait-480.jpg 480w, /img/portrait-800.jpg 800w" sizes="(min-width:1000px) 340px, 78vw" width="480" height="715" alt="Abdalhady Mahmoud" decoding="async" /></picture></figure>
     </div>
   </header>
     </>
