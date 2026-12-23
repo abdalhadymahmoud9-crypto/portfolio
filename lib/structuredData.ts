@@ -8,7 +8,6 @@ const PUBLISHED = [
   { name: 'Hypnagogia', url: 'https://hypnagogia.web.app/', category: 'GameApplication' },
   { name: 'Chess Studio', url: 'https://abdalhady-chess-studio.vercel.app/', category: 'GameApplication' },
   { name: 'Typing Trainer', url: 'https://abdalhady-typing-trainer.vercel.app/', category: 'EducationalApplication' },
-  { name: 'Focus Desk', url: 'https://abdalhady-focus-desk.vercel.app/', category: 'ProductivityApplication' },
   { name: 'Ledger', url: 'https://abdalhady-ledger.vercel.app/', category: 'FinanceApplication' },
   { name: 'Waei Akhdar', url: 'https://wa3iakhdar.vercel.app', category: 'EducationalApplication' },
 ];
