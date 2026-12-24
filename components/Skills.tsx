@@ -20,7 +20,7 @@ export default function Skills({ lang }: { lang: Lang }) {
               <span className="badge">Responsive UI</span>
               <span className="badge">Arabic RTL / English LTR</span>
               <span className="badge">Stockfish in the browser</span>
-              <span className="badge">Chess · ~2000 ELO</span>
+              <span className="badge">Chess</span>
               <span className="badge">Arabic · C1</span>
               <span className="badge">English · C1</span>
             </div>
