@@ -124,7 +124,7 @@ export default function Certificates({ lang }: { lang: Lang }) {
                       />
                     </svg>
                   ) : (
-                    <i />
+                    <i style={chip.color ? { background: chip.color } : undefined} />
                   )}
                   <span>{chip.label}</span>
                 </span>
@@ -164,6 +164,11 @@ export default function Certificates({ lang }: { lang: Lang }) {
           <a className="cx-verify" href={cert.url} target="_blank" rel="noopener noreferrer">
             {t('التحقق من الشهادة', 'Verify certificate')}
           </a>
+        ) : cert.code ? (
+          <p className="cx-code">
+            {t('رقم الشهادة: ', 'ID: ')}
+            <span dir="ltr">{cert.code}</span>
+          </p>
         ) : null}
         <div className="cx-line">
           <i style={{ width: `${frac}%` }} />
