@@ -124,7 +124,7 @@ export default function Certificates({ lang }: { lang: Lang }) {
                       />
                     </svg>
                   ) : (
-                    <i />
+                    <i style={chip.color ? { background: chip.color } : undefined} />
                   )}
                   <span>{chip.label}</span>
                 </span>
