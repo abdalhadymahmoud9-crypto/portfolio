@@ -7,7 +7,7 @@ export default function About({ lang }: { lang: Lang }) {
     <>
 <section className="section" id="about">
       <div className="container">
-        <div className="sec-head"><figure className="sec-face sec-face--a"><picture><source type="image/webp" srcSet="/img/portrait-480.webp 480w, /img/portrait-800.webp 800w" sizes="(min-width:1000px) 168px, 96px" /><img src="/img/portrait-480.jpg" srcSet="/img/portrait-480.jpg 480w, /img/portrait-800.jpg 800w" sizes="(min-width:1000px) 168px, 96px" width="480" height="715" alt={t("عبدالهادي محمود","Abdalhady Mahmoud")} loading="lazy" decoding="async" /></picture></figure><p className="eyebrow">{t("نبذة شخصية","About")}</p>
+        <div className="sec-head"><figure className="sec-face sec-face--a"><picture><source type="image/webp" srcSet="/img/portrait-480.webp 480w, /img/portrait-800.webp 800w" sizes="(min-width:1000px) 168px, 96px" /><img src="/img/portrait-480.jpg" srcSet="/img/portrait-480.jpg 480w, /img/portrait-800.jpg 800w" sizes="(min-width:1000px) 168px, 96px" width="480" height="715" alt={t("عبد الهادي محمود","Abdalhady Mahmoud")} loading="lazy" decoding="async" /></picture></figure><p className="eyebrow">{t("نبذة شخصية","About")}</p>
         <h2 className="section-heading">{t("عنّي","About")}</h2>
         <p className="section-lead">{t("أحب أن أحوّل الفضول والأفكار إلى تجارب عملية.","I like turning curiosity and ideas into working things.")}</p></div>
         <div className="about-layout">

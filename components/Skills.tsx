@@ -14,9 +14,11 @@ export default function Skills({ lang }: { lang: Lang }) {
           <article className="card">
             <h3>{t("تطوير الويب","Web development")}</h3>
             <div className="badges" lang="en" dir="ltr">
-              <span className="badge">HTML · Satr</span>
-              <span className="badge">CSS · Satr</span>
+              <span className="badge">HTML</span>
+              <span className="badge">CSS</span>
               <span className="badge">JavaScript · TOFAS L1–L3</span>
+              <span className="badge">Git · GitHub</span>
+              <span className="badge">Flutter</span>
               <span className="badge">Responsive UI</span>
               <span className="badge">Arabic RTL / English LTR</span>
               <span className="badge">Stockfish in the browser</span>

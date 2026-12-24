@@ -68,7 +68,7 @@ export default function Contact({ lang }: { lang: Lang }) {
                 sizes="(min-width:1000px) 168px, 96px"
                 width={480}
                 height={715}
-                alt={t('عبدالهادي محمود', 'Abdalhady Mahmoud')}
+                alt={t('عبد الهادي محمود', 'Abdalhady Mahmoud')}
                 loading="lazy"
                 decoding="async"
               />
