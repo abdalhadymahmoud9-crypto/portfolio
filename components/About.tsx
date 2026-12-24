@@ -22,7 +22,7 @@ export default function About({ lang }: { lang: Lang }) {
               <li>{t("تطوير وتصميم مواقع الويب وتجربة التقنيات الجديدة.","Building and designing websites, trying new tech.")}</li>
               <li>{t("استكشاف أدوات الذكاء الاصطناعي وتطبيقاتها.","Exploring AI tools and what they can do.")}</li>
               <li>{t("شبكات الكمبيوتر والأمن السيبراني.","Computer networks and cybersecurity.")}</li>
-              <li>{t("الشطرنج (تصنيف 2000 ELO) ومكعب روبيك وحل الألغاز.","Chess (rated about 2000 ELO), Rubik's cube and puzzles.")}</li>
+              <li>{t("الشطرنج ومكعب روبيك وحل الألغاز.","Chess, Rubik's cube and puzzles.")}</li>
               <li>{t("الطبخ، وتجويد القرآن الكريم.","Cooking and Quran recitation (tajweed).")}</li>
             </ul>
           </article>
