@@ -908,6 +908,8 @@ html[data-theme="light"] .cx-chip{background:rgba(255,255,255,.95);border-color:
 html[data-theme="light"] .cx-line{background:rgba(12,12,14,.10)}
 .cx-line i{position:absolute;inset-inline-start:0;top:0;height:100%;width:0;border-radius:2px;
   background:var(--accent);box-shadow:0 0 12px rgba(255,77,94,.6);transition:width .4s ease}
+.cx-code{margin:4px 0 0;color:var(--muted);font-size:.84rem;letter-spacing:.02em}
+.cx-code span{color:var(--text);font-variant-numeric:tabular-nums}
 .cx-nextp{margin:0;color:var(--muted);font-size:.9rem}
 .cx-nextp span{color:var(--text)}
 @media (max-width:860px){
