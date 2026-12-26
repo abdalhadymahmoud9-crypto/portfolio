@@ -10,7 +10,7 @@ export default function Hero({ lang }: { lang: Lang }) {
       <p className="eyebrow">{t("مرحبًا بك","Welcome")}</p>
       <h1>{t(<>أنا <span>عبد الهادي محمود</span></>,<>I'm <span>Abdalhady Mahmoud</span></>)}</h1>
       <p className="hero-role">{t("ببني أدوات تساعدني أتعلّم، أركّز، وأعيش بقصد","I build tools that help me learn, focus and live with intent")}</p>
-      <p className="hero-description">{t("مطور واجهات أمامية (Frontend Web Developer) وطالب بكالوريا. أبني تطبيقات ويب بسيطة وواضحة وسريعة التجاوب.","Student and frontend web developer. I build simple, clear, fast web apps.")}</p>
+      <p className="hero-description">{t(<>مطور واجهات أمامية <span dir="ltr" style={{ unicodeBidi: "isolate", whiteSpace: "nowrap" }}>(Frontend&nbsp;Web&nbsp;Developer)</span> وطالب بكالوريا. أبني تطبيقات ويب بسيطة وواضحة وسريعة التجاوب.</>,"Student and frontend web developer. I build simple, clear, fast web apps.")}</p>
       <ul className="threads" aria-label={t("محاور المشاريع","Project themes")}><li className="t-learn"><a href="#projects">{t("أتعلّم","Learn")}</a></li><li className="t-focus"><a href="#projects">{t("أركّز","Focus")}</a></li><li className="t-intent"><a href="#projects">{t("أعيش بقصد","Live with intent")}</a></li></ul>
       <div className="button-row">
         <a className="button button-primary" href="#projects">{t("شاهد المشاريع","View projects")}</a>
