@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async rewrites() {
+    return [{ source: '/pricing', destination: '/pricing.html' }];
+  },
   async headers() {
     return [
       {

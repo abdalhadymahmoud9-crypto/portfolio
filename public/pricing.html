@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أسعار الباقات | عبدالهادي محمود</title>
+<meta name="description" content="أسعار وباقات عبدالهادي محمود: متجر إلكتروني كامل، بوت تيليجرام، منيو وصفحة طلبات للمطاعم والكافيهات، وصفحة تعريفية. أسعار واضحة ودفع نص مقدم والنص عند التسليم.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdalhady.vercel.app/pricing">
+<link rel="canonical" href="https://abdalhady.vercel.app/pricing">
+<meta property="og:title" content="أسعار الباقات | عبدالهادي محمود">
+<meta property="og:description" content="متجر إلكتروني كامل ١٥٠٠٠ ج · بوت تيليجرام ٤٠٠٠ ج إضافة · منيو وصفحة طلبات يبدأ من ٥٠٠٠ ج · صفحة تعريفية ٦٠٠٠ ج">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://abdalhady.vercel.app/og-pricing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abdalhady.vercel.app/og-pricing.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308080a'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' font-style='italic' text-anchor='middle' fill='%23ff4d5e'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080a;
+    --surface:#101013;
+    --surface-2:#16161b;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,77,94,.28);
+    --accent:#ff4d5e;
+    --accent-2:#ff6a3d;
+    --accent-soft:rgba(255,77,94,.10);
+    --text:#f5f5f7;
+    --muted:#9ba1a8;
+    --r:24px;
+    --max:960px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;
+    font-size:16px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:-20% -10% auto -10%; height:70vh; z-index:0; pointer-events:none;
+    background:radial-gradient(60% 55% at 50% 0%, rgba(255,77,94,.16), rgba(255,106,61,.06) 45%, transparent 72%);
+    filter:blur(6px);
+  }
+  .wrap{position:relative; z-index:1; width:100%; max-width:var(--max); margin:0 auto; padding:0 20px}
+  a{color:inherit; text-decoration:none}
+
+  /* top bar */
+  .top{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:22px 0 6px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent); box-shadow:0 0 14px rgba(255,77,94,.8); flex:none}
+  .brand b{font-weight:600; font-size:15px; letter-spacing:.2px; white-space:nowrap}
+  .brand span{color:var(--muted); font-size:12.5px; white-space:nowrap}
+  .top a.ghost{font-size:12.5px; color:var(--muted); border:1px solid var(--line); padding:7px 13px; border-radius:999px; white-space:nowrap}
+  .top a.ghost:hover{color:var(--text); border-color:rgba(255,255,255,.2)}
+
+  /* hero */
+  .hero{padding:34px 0 8px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.5px;
+    color:var(--accent); background:var(--accent-soft); border:1px solid var(--line-strong);
+    padding:6px 12px; border-radius:999px; margin-bottom:20px;
+  }
+  h1{
+    font-size:clamp(28px,7.4vw,44px); line-height:1.35; font-weight:800; margin:0 0 16px; letter-spacing:-.2px;
+  }
+  h1 em{font-style:normal; color:var(--accent)}
+  .lede{color:var(--muted); font-size:15.5px; max-width:58ch; margin:0}
+  .payline{
+    display:flex; align-items:center; gap:10px; margin-top:24px; padding:13px 16px;
+    background:linear-gradient(90deg, rgba(255,77,94,.10), rgba(255,106,61,.04));
+    border:1px solid var(--line-strong); border-radius:16px; font-size:13.5px;
+  }
+  .payline svg{flex:none; color:var(--accent)}
+
+  /* cards */
+  .cards{display:grid; gap:18px; padding:30px 0 6px}
+  .card{
+    position:relative; background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--line); border-radius:var(--r); padding:24px 22px 22px;
+    box-shadow:0 18px 40px -28px rgba(0,0,0,.9);
+  }
+  .card.hot{border-color:var(--line-strong); box-shadow:0 20px 50px -26px rgba(255,77,94,.35)}
+  .card.hot::after{
+    content:""; position:absolute; inset:0; border-radius:var(--r); pointer-events:none;
+    background:radial-gradient(120% 70% at 100% 0%, rgba(255,77,94,.10), transparent 60%);
+  }
+  .card-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:6px}
+  .card h2{font-size:19px; font-weight:600; margin:0; line-height:1.5}
+  .tag{
+    flex:none; font-size:11px; color:var(--accent); border:1px solid var(--line-strong);
+    background:var(--accent-soft); padding:4px 10px; border-radius:999px; white-space:nowrap; margin-top:3px;
+  }
+  .tag.plain{color:var(--muted); border-color:var(--line); background:transparent}
+  .card p.desc{color:var(--muted); font-size:14px; margin:2px 0 16px}
+  .price{display:flex; align-items:baseline; gap:8px; padding-bottom:16px; border-bottom:1px dashed rgba(255,255,255,.10); margin-bottom:16px; flex-wrap:wrap}
+  .price .num{flex:none; white-space:nowrap; font-family:"Space Grotesk","Noto Kufi Arabic",sans-serif; font-weight:700; font-size:34px; letter-spacing:-1px; line-height:1}
+  .price .cur{flex:none; white-space:nowrap; font-size:14px; color:var(--muted)}
+  .price .from{flex:1 1 100%; font-size:12.5px; color:var(--muted)}
+  .label{font-size:11.5px; color:var(--muted); letter-spacing:.3px; margin:0 0 10px; display:flex; align-items:center; gap:7px}
+  .label::before{content:""; width:14px; height:1px; background:var(--accent); opacity:.8}
+  ul.list{list-style:none; margin:0 0 18px; padding:0; display:grid; gap:9px}
+  ul.list li{position:relative; padding-right:26px; font-size:14.2px; line-height:1.75}
+  ul.list li svg{position:absolute; right:0; top:.55em; color:var(--accent)}
+  ul.no{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+  ul.no li{position:relative; padding-right:20px; font-size:13px; color:var(--muted)}
+  ul.no li::before{content:"×"; position:absolute; right:2px; top:-1px; color:rgba(255,255,255,.28); font-size:15px}
+  .meta{display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text); background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:10px 13px; margin-bottom:16px}
+  .meta svg{color:var(--accent); flex:none}
+  .meta b{font-weight:600}
+
+  .card-cta{display:flex; align-items:center; justify-content:center; gap:9px; margin-top:6px; padding:13px 16px;
+    border-radius:999px; border:1px solid var(--line-strong); background:var(--accent-soft); color:var(--text);
+    font-size:14px; font-weight:600; transition:background .18s ease, color .18s ease, border-color .18s ease}
+  .card-cta:hover{background:var(--accent); color:#0b0b0d; border-color:var(--accent)}
+  .card-cta svg{flex:none}
+  .deposit{display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--muted);
+    margin:-8px 0 16px; line-height:1.6}
+  .deposit b{color:var(--text); font-weight:600}
+  .deposit svg{flex:none; color:var(--accent); opacity:.9}
+  /* extra services */
+  .extra{margin:44px 0 0}
+  .extra-head h2{margin:0 0 6px;font-size:22px;font-weight:600}
+  .extra-head p{margin:0 0 22px;color:var(--muted);font-size:13.5px}
+  .extra-group{margin-bottom:22px}
+  .extra-group h3{font-size:12px;letter-spacing:.4px;color:var(--accent);margin:0 0 10px;font-weight:600}
+  .extra-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .extra-list li{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .ex-txt{flex:1;min-width:0}
+  .ex-txt b{display:block;font-size:14px;font-weight:600;line-height:1.5}
+  .ex-txt span{display:block;font-size:11.8px;color:var(--muted);line-height:1.6}
+  .ex-price{flex:none;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:86px}
+  .ex-price b{font-family:"Space Grotesk","Noto Kufi Arabic",sans-serif;font-size:16px;color:var(--text)}
+  .ex-price i{font-style:normal;font-size:10.5px;color:var(--muted)}
+  .ex-wa{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);
+    border:1px solid var(--line-strong);color:var(--text);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600}
+  .ex-wa:hover{background:var(--accent);color:#0b0b0d;border-color:var(--accent)}
+  .ex-wa svg{width:14px;height:14px}
+  .extra-note{margin:6px 0 0;font-size:12px;color:var(--muted)}
+  @media(max-width:520px){
+    .extra-list li{flex-wrap:wrap;gap:8px 10px}
+    .ex-txt{flex:1 1 100%}
+    .ex-price{min-width:0;flex-direction:row;align-items:baseline;gap:5px}
+    .ex-wa{margin-inline-start:auto}
+  }
+  /* closing */
+  .closing{margin:34px 0 0; padding:26px 22px; border:1px solid var(--line-strong); border-radius:var(--r);
+    background:linear-gradient(160deg, rgba(255,77,94,.12), rgba(255,106,61,.04) 60%, transparent); text-align:center}
+  .closing h3{margin:0 0 8px; font-size:19px; font-weight:600}
+  .closing p{margin:0 auto 18px; color:var(--muted); font-size:14px; max-width:44ch}
+  .cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%; max-width:360px;
+    background:var(--accent); color:#0b0b0d; font-weight:600; font-size:15.5px; padding:15px 22px;
+    border-radius:999px; transition:transform .18s ease, box-shadow .18s ease;
+    box-shadow:0 14px 30px -14px rgba(255,77,94,.85);
+  }
+  .cta:hover{transform:translateY(-1px); box-shadow:0 18px 34px -14px rgba(255,77,94,.9)}
+  .cta svg{flex:none}
+  .cta-2{display:inline-block; margin-top:14px; font-size:13px; color:var(--muted); border-bottom:1px solid rgba(255,255,255,.18); padding-bottom:2px}
+  .cta-2:hover{color:var(--text)}
+
+  footer{padding:34px 0 0; margin-top:34px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; color:var(--muted); font-size:12.5px}
+  footer .sig{display:flex; align-items:center; gap:8px}
+  footer .sig i{font-family:Georgia,serif; font-style:italic; color:var(--accent); font-size:16px; line-height:1}
+  .pad-bottom{height:calc(96px + env(safe-area-inset-bottom))}
+
+  /* sticky mobile bar */
+  .sticky{
+    position:fixed; right:0; left:0; bottom:0; z-index:5; padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg, rgba(8,8,10,0), rgba(8,8,10,.92) 40%, #08080a);
+    display:flex; justify-content:center;
+  }
+  .sticky a{
+    width:100%; max-width:420px; display:flex; align-items:center; justify-content:center; gap:10px;
+    background:var(--accent); color:#0b0b0d; font-weight:600; font-size:15px; padding:14px 18px; border-radius:999px;
+    box-shadow:0 12px 28px -12px rgba(255,77,94,.9);
+  }
+  @media(min-width:820px){
+    .sticky{display:none}
+    .pad-bottom{height:24px}
+    .cards{grid-template-columns:1fr 1fr; gap:20px}
+    .card{padding:28px 26px 24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <b>عبدالهادي محمود</b>
+        <div><span>مطور واجهات أمامية</span></div>
+      </div>
+    </div>
+    <a class="ghost" href="https://abdalhady.vercel.app" target="_blank" rel="noopener">البروتوفوليو</a>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">أسعار الباقات</div>
+    <h1>أسعار واضحة، <em>من غير مفاجآت</em></h1>
+    <p class="lede">دي الباقات اللي بشتغل بيها وأسعارها. لو طلبك مش على المقاس ده، كلمني وأنا أقولك السعر على قد شغلك بالظبط.</p>
+    <div class="payline">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M2.5 10.5h19"/></svg>
+      <span>الدفع: نص مقدم والنص عند التسليم.</span>
+    </div>
+  </section>
+
+  <section class="cards">
+
+    <!-- 1 -->
+    <article class="card hot">
+      <div class="card-head">
+        <h2>متجر إلكتروني كامل</h2>
+        <span class="tag">الأكثر طلباً</span>
+      </div>
+      <p class="desc">متجر بيبيع ويستقبل طلبات لوحده، وأنت بتديره من موبايلك.</p>
+      <div class="price">
+        <span class="num">١٥٠٠٠</span><span class="cur">جنيه</span>
+      </div>
+        <div class="deposit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M2.5 10.5h19"/></svg><span>الدفع: نص مقدم <b>٧٥٠٠ ج</b> · والباقي عند التسليم</span></div>
+      <p class="label">إيه اللي فيها</p>
+      <ul class="list">
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>موقع متجر عربي، معمول للموبايل الأول</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>كتالوج منتجات بالصور والأسعار والتوفر</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>سلة وطلب أونلاين، والطلب بيوصلك على واتساب</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>لوحة تحكم: تزوّد منتج، تغيّر سعر، توقف حاجة خلصت</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>حساب للعميل يشوف فيه طلباته</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>حساب التوصيل بالمناطق وأسعارها</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>الدومين والنشر على النت + تحسين أساسي للبحث</li>
+      </ul>
+      <div class="meta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+        <span>مدة التسليم: <b>٧–١٠ أيام</b></span>
+      </div>
+      <p class="label">مش داخل فيها</p>
+      <ul class="no">
+        <li>تصوير المنتجات</li>
+        <li>إعلانات وإدارة سوشيال ميديا</li>
+        <li>بوت تيليجرام (إضافة ٤٠٠٠ ج)</li>
+        <li>تعديلات بعد أول ٣٠ يوم</li>
+      </ul>
+    
+      <a class="card-cta" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%A3%D9%86%D8%A7+%D9%85%D9%87%D8%AA%D9%85+%D8%A8%D8%A8%D8%A7%D9%82%D8%A9+%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1+%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A+%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84+%28%D9%A1%D9%A5%D9%A0%D9%A0%D9%A0+%D8%AC%D8%8C+%D9%86%D8%B5+%D9%85%D9%82%D8%AF%D9%85%29.+%D9%85%D9%85%D9%83%D9%86+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A3%D9%83%D8%AA%D8%B1%D8%9F" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>اطلب الباقة دي على واتساب</a>
+    </article>
+
+    <!-- 2 -->
+    <article class="card">
+      <div class="card-head">
+        <h2>بوت تيليجرام</h2>
+        <span class="tag plain">إضافة على المتجر</span>
+      </div>
+      <p class="desc">بوت بيرد على عملائك بدالك، وبيبعتلك كل أوردر أول ما ينزل.</p>
+      <div class="price">
+        <span class="num">٤٠٠٠</span><span class="cur">جنيه</span><span class="from">إضافة مع المتجر</span>
+      </div>
+        <div class="deposit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M2.5 10.5h19"/></svg><span>الدفع: نص مقدم <b>٢٠٠٠ ج</b> · والباقي عند التسليم</span></div>
+      <p class="label">إيه اللي فيها</p>
+      <ul class="list">
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>بيرد على العملاء بأسعار المنتجات وتوفرها ولينك كل منتج</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>إشعار على تيليجرام بكل أوردر جديد: مين، طلب إيه، بكام</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>شغال على نفس كتالوج المتجر، أي تعديل في الأسعار بيوصله</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>إعداد كامل على حسابك، والبوت باسمك من الأول</li>
+      </ul>
+      <div class="meta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+        <span>مدة التسليم: <b>٢٤ ساعة</b> بعد ما المتجر يجهز</span>
+      </div>
+      <p class="label">مش داخل فيها</p>
+      <ul class="no">
+        <li>بيتباع مع المتجر بس، مش لوحده</li>
+        <li>مش بيرد على أسئلة خارج كتالوج المتجر</li>
+      </ul>
+    
+      <a class="card-cta" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%A3%D9%86%D8%A7+%D9%85%D9%87%D8%AA%D9%85+%D8%A8%D8%A5%D8%B6%D8%A7%D9%81%D8%A9+%D8%A8%D9%88%D8%AA+%D8%AA%D9%8A%D9%84%D9%8A%D8%AC%D8%B1%D8%A7%D9%85+%28%D9%A4%D9%A0%D9%A0%D9%A0+%D8%AC%D8%8C+%D9%86%D8%B5+%D9%85%D9%82%D8%AF%D9%85%29+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1.+%D9%85%D9%85%D9%83%D9%86+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A3%D9%83%D8%AA%D8%B1%D8%9F" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>اطلب الباقة دي على واتساب</a>
+    </article>
+
+    <!-- 3 -->
+    <article class="card">
+      <div class="card-head">
+        <h2>منيو / صفحة طلبات</h2>
+        <span class="tag plain">لمطعم أو كافيه</span>
+      </div>
+      <p class="desc">منيو على الموبايل، العميل يطلب منه على طول من غير تطبيق.</p>
+      <div class="price">
+        <span class="num">٥٠٠٠</span><span class="cur">جنيه</span><span class="from">يبدأ من</span>
+      </div>
+        <div class="deposit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M2.5 10.5h19"/></svg><span>الدفع: نص مقدم <b>٢٥٠٠ ج</b> · والباقي عند التسليم</span></div>
+      <p class="label">إيه اللي فيها</p>
+      <ul class="list">
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>صفحة منيو عربي بأقسام وصور لكل صنف</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>سلة وطلب: على الطاولة أو دليفري، والطلب بيوصلك واتساب</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>QR كود جاهز للطاولات</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>تعديل الأسعار والأصناف في أي وقت (أول ٣٠ يوم)</li>
+      </ul>
+      <div class="meta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+        <span>مدة التسليم: <b>٢–٣ أيام</b></span>
+      </div>
+      <p class="label">مش داخل فيها</p>
+      <ul class="no">
+        <li>تصوير الأكل</li>
+        <li>تطبيق على المتاجر</li>
+        <li>حجز طاولات</li>
+      </ul>
+    
+      <a class="card-cta" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%A3%D9%86%D8%A7+%D9%85%D9%87%D8%AA%D9%85+%D8%A8%D8%A8%D8%A7%D9%82%D8%A9+%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88+%D9%88%D8%B5%D9%81%D8%AD%D8%A9+%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA+%28%D9%A5%D9%A0%D9%A0%D9%A0+%D8%AC%D8%8C+%D9%86%D8%B5+%D9%85%D9%82%D8%AF%D9%85%29.+%D9%85%D9%85%D9%83%D9%86+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A3%D9%83%D8%AA%D8%B1%D8%9F" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>اطلب الباقة دي على واتساب</a>
+    </article>
+
+    <!-- 4 -->
+    <article class="card">
+      <div class="card-head">
+        <h2>صفحة تعريفية / لاندنج</h2>
+        <span class="tag plain">لأي مشروع</span>
+      </div>
+      <p class="desc">صفحة واحدة نضيفة تعرّف بمشروعك وتخلي العميل يكلمك على طول.</p>
+      <div class="price">
+        <span class="num">٦٠٠٠</span><span class="cur">جنيه</span>
+      </div>
+        <div class="deposit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M2.5 10.5h19"/></svg><span>الدفع: نص مقدم <b>٣٠٠٠ ج</b> · والباقي عند التسليم</span></div>
+      <p class="label">إيه اللي فيها</p>
+      <ul class="list">
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>صفحة واحدة بتصميم مخصوص، مظبوطة على الموبايل</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>كلامك وعرضك لخدمتك بشكل مرتب وواضح</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>زرار واتساب + فورم تواصل</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>الدومين والنشر + وصف أساسي لمحركات البحث</li>
+      </ul>
+      <div class="meta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+        <span>مدة التسليم: <b>١–٢ يوم</b></span>
+      </div>
+      <p class="label">مش داخل فيها</p>
+      <ul class="no">
+        <li>أكتر من صفحة واحدة</li>
+        <li>لوحة تحكم أو دفع أونلاين</li>
+        <li>كتابة المحتوى من الصفر</li>
+      </ul>
+    
+      <a class="card-cta" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%A3%D9%86%D8%A7+%D9%85%D9%87%D8%AA%D9%85+%D8%A8%D8%A8%D8%A7%D9%82%D8%A9+%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9+%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A%D8%A9+%28%D9%A6%D9%A0%D9%A0%D9%A0+%D8%AC%D8%8C+%D9%86%D8%B5+%D9%85%D9%82%D8%AF%D9%85%29.+%D9%85%D9%85%D9%83%D9%86+%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84+%D8%A3%D9%83%D8%AA%D8%B1%D8%9F" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>اطلب الباقة دي على واتساب</a>
+    </article>
+
+  </section>
+
+<section class="extra" id="extra-services"><div class="extra-head"><h2>خدمات إضافية</h2><p>كل خدمة بسعرها ووحدتها. الدفع نص مقدم والنص عند التسليم.</p></div><div class="extra-group"><h3>مواقع وصفحات</h3><ul class="extra-list"><li><div class="ex-txt"><b>موقع شخصي / بورتفوليو</b><span>أكتر من صفحة: أعمالك وسيرتك وشهاداتك في مكان واحد.</span></div><div class="ex-price"><b>9,000</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D9%85%D9%88%D9%82%D8%B9+%D8%B4%D8%AE%D8%B5%D9%8A+%2F+%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88+%289%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن موقع شخصي / بورتفوليو على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>موقع نشاط من 5 صفحات</b><span>الرئيسية + خدمات + عننا + أعمال + تواصل.</span></div><div class="ex-price"><b>12,000</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D9%85%D9%88%D9%82%D8%B9+%D9%86%D8%B4%D8%A7%D8%B7+%D9%85%D9%86+5+%D8%B5%D9%81%D8%AD%D8%A7%D8%AA+%2812%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن موقع نشاط من 5 صفحات على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>صفحة لغة إضافية</b><span>نسخة كاملة من الموقع بلغة تانية (عربي/إنجليزي).</span></div><div class="ex-price"><b>3,000</b><i>ج · لكل لغة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%B5%D9%81%D8%AD%D8%A9+%D9%84%D8%BA%D8%A9+%D8%A5%D8%B6%D8%A7%D9%81%D9%8A%D8%A9+%283%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن صفحة لغة إضافية على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>تحويل تصميم Figma لصفحة</b><span>عندك تصميم جاهز؟ أحوّله صفحة شغالة على الموبايل والكمبيوتر.</span></div><div class="ex-price"><b>3,500</b><i>ج · لكل صفحة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%AA%D8%AD%D9%88%D9%8A%D9%84+%D8%AA%D8%B5%D9%85%D9%8A%D9%85+Figma+%D9%84%D8%B5%D9%81%D8%AD%D8%A9+%283%2C500+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن تحويل تصميم Figma لصفحة على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li></ul></div><div class="extra-group"><h3>متاجر</h3><ul class="extra-list"><li><div class="ex-txt"><b>ربط بوابة دفع</b><span>Paymob أو Kashier: كروت ومحافظ وتقسيط.</span></div><div class="ex-price"><b>2,500</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%B1%D8%A8%D8%B7+%D8%A8%D9%88%D8%A7%D8%A8%D8%A9+%D8%AF%D9%81%D8%B9+%282%2C500+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن ربط بوابة دفع على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>ربط التوصيل بالمناطق</b><span>مناطق وأسعار توصيل، والعميل يختار منها وقت الطلب.</span></div><div class="ex-price"><b>1,500</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%B1%D8%A8%D8%B7+%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84+%D8%A8%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B7%D9%82+%281%2C500+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن ربط التوصيل بالمناطق على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>دومين ونشر سنة أولى</b><span>الدومين + النشر + شهادة SSL + إعداد البريد.</span></div><div class="ex-price"><b>1,000</b><i>ج · سنوي</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%AF%D9%88%D9%85%D9%8A%D9%86+%D9%88%D9%86%D8%B4%D8%B1+%D8%B3%D9%86%D8%A9+%D8%A3%D9%88%D9%84%D9%89+%281%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن دومين ونشر سنة أولى على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li></ul></div><div class="extra-group"><h3>أدوات ولوحات</h3><ul class="extra-list"><li><div class="ex-txt"><b>لوحة تحكم مخصصة</b><span>تدير منها المنتجات والطلبات والعملاء، بصلاحيات لكل مستخدم.</span></div><div class="ex-price"><b>18,000</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D9%84%D9%88%D8%AD%D8%A9+%D8%AA%D8%AD%D9%83%D9%85+%D9%85%D8%AE%D8%B5%D8%B5%D8%A9+%2818%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن لوحة تحكم مخصصة على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>تطبيق ويب / PWA</b><span>يشتغل أوفلاين ويتثبت على شاشة الموبايل زي التطبيقات.</span></div><div class="ex-price"><b>12,000</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%AA%D8%B7%D8%A8%D9%8A%D9%82+%D9%88%D9%8A%D8%A8+%2F+PWA+%2812%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن تطبيق ويب / PWA على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>نظام حجز مواعيد</b><span>العميل يشوف المواعيد الفاضية ويحجز، ويوصلك إشعار.</span></div><div class="ex-price"><b>10,000</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D9%86%D8%B8%D8%A7%D9%85+%D8%AD%D8%AC%D8%B2+%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF+%2810%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن نظام حجز مواعيد على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>بوت واتساب للطلبات</b><span>يستقبل الطلبات ويرد على الأسعار والتوفر على واتساب.</span></div><div class="ex-price"><b>6,000</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%A8%D9%88%D8%AA+%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8+%D9%84%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA+%286%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن بوت واتساب للطلبات على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>تطبيق أندرويد (APK)</b><span>نسخة APK من موقعك تتثبت على أندرويد.</span></div><div class="ex-price"><b>2,500</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%AA%D8%B7%D8%A8%D9%8A%D9%82+%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF+%28APK%29+%282%2C500+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن تطبيق أندرويد (APK) على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li></ul></div><div class="extra-group"><h3>دعم وتحسين</h3><ul class="extra-list"><li><div class="ex-txt"><b>صيانة شهرية</b><span>نسخ احتياطي، تحديثات، وإصلاح أي عطل.</span></div><div class="ex-price"><b>1,000</b><i>ج · شهريًا</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%B5%D9%8A%D8%A7%D9%86%D8%A9+%D8%B4%D9%87%D8%B1%D9%8A%D8%A9+%281%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن صيانة شهرية على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>تحسين سرعة وأداء</b><span>الموقع يفتح أسرع ويطلع نتيجة أحسن في جوجل.</span></div><div class="ex-price"><b>1,500</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%AA%D8%AD%D8%B3%D9%8A%D9%86+%D8%B3%D8%B1%D8%B9%D8%A9+%D9%88%D8%A3%D8%AF%D8%A7%D8%A1+%281%2C500+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن تحسين سرعة وأداء على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>سيو أساسي (مرة واحدة)</b><span>عناوين ووصف وبيانات منظمة وخريطة موقع لمحركات البحث.</span></div><div class="ex-price"><b>4,000</b><i>ج · مرة واحدة</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D8%B3%D9%8A%D9%88+%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A+%28%D9%85%D8%B1%D8%A9+%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%29+%284%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن سيو أساسي (مرة واحدة) على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li><li><div class="ex-txt"><b>متابعة سيو شهرية</b><span>تحسين صفحات وكلمات مفتاحية وتقرير كل شهر.</span></div><div class="ex-price"><b>5,000</b><i>ج · شهريًا</i></div><a class="ex-wa" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%83%D8%AA%D8%B1+%D8%B9%D9%86+%D8%AE%D8%AF%D9%85%D8%A9+%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9+%D8%B3%D9%8A%D9%88+%D8%B4%D9%87%D8%B1%D9%8A%D8%A9+%285%2C000+%D8%AC%29." target="_blank" rel="noopener" aria-label="اسأل عن متابعة سيو شهرية على واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span>اسأل</span></a></li></ul></div><p class="extra-note">الأسعار قابلة للتعديل حسب الطلب.</p></section>
+
+  <section class="closing">
+    <h3>الأسعار قابلة للتعديل حسب الطلب</h3>
+    <p>قولّي عايز إيه بالظبط، وأنا أبعتلك العرض والسعر النهائي قبل أي دفع.</p>
+    <a class="cta" href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1+%D9%88%D9%85%D8%AD%D8%AA%D8%A7%D8%AC+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%86%D9%87%D9%8A+%D8%A8%D8%A7%D9%82%D8%A9+%D8%AA%D9%86%D8%A7%D8%B3%D8%A8%D9%86%D9%8A.+%D9%85%D9%85%D9%83%D9%86+%D9%86%D8%B3%D8%A7%D8%B9%D8%AF+%D8%A8%D8%B9%D8%B6%D8%9F" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+      مش عارف تختار؟ كلمني على واتساب
+    </a>
+    <div><a class="cta-2" href="https://abdalhady.vercel.app" target="_blank" rel="noopener">شوف شغلي على البروتوفوليو</a></div>
+  </section>
+
+  <footer>
+    <div class="sig"><i>a</i><span>عبدالهادي محمود · أسعار الباقات</span></div>
+    <span>الأسعار بالجنيه المصري</span>
+  </footer>
+
+  <div class="pad-bottom"></div>
+</div>
+
+<div class="sticky">
+  <a href="https://wa.me/201099058532?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%87%D8%A7%D8%AF%D9%8A%D8%8C+%D8%B4%D9%81%D8%AA+%D8%B5%D9%81%D8%AD%D8%A9+%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1+%D9%88%D9%85%D8%AD%D8%AA%D8%A7%D8%AC+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%86%D9%87%D9%8A+%D8%A8%D8%A7%D9%82%D8%A9+%D8%AA%D9%86%D8%A7%D8%B3%D8%A8%D9%86%D9%8A.+%D9%85%D9%85%D9%83%D9%86+%D9%86%D8%B3%D8%A7%D8%B9%D8%AF+%D8%A8%D8%B9%D8%B6%D8%9F" target="_blank" rel="noopener">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.26-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.17 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.57.12-.17.25-.66.8-.8.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.57-1.36-.78-1.86-.2-.49-.41-.42-.57-.43-.15 0-.32-.01-.49-.01s-.43.06-.65.31c-.23.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.12.17 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+    كلمني على واتساب
+  </a>
+</div>
+</body>
+</html>
