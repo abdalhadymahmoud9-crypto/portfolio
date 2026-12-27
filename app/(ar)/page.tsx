@@ -5,6 +5,7 @@ import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
 import CertsSection from '@/components/CertsSection';
 import Services from '@/components/Services';
+import PricingTeaser from '@/components/PricingTeaser';
 import Play from '@/components/Play';
 import Contact from '@/components/Contact';
 import Closer from '@/components/Closer';
@@ -23,6 +24,7 @@ export default function Home() {
         <Projects lang={lang} />
         <CertsSection lang={lang} />
         <Services lang={lang} />
+        <PricingTeaser lang={lang} />
         <Play lang={lang} />
         <Contact lang={lang} />
       </main>

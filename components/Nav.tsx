@@ -4,18 +4,21 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { translator, hrefFor, otherLang, type Lang } from '@/lib/i18n';
 
-const LINKS = [
+const LINKS: { href: string; ar: string; en: string | null }[] = [
   { href: '#about', ar: 'عنّي', en: 'About' },
   { href: '#skills', ar: 'المهارات', en: 'Skills' },
   { href: '#projects', ar: 'المشاريع', en: 'Projects' },
   { href: '#certificates', ar: 'الشهادات', en: 'Certificates' },
   { href: '#services', ar: 'خدماتي', en: 'Services' },
+  { href: '/pricing', ar: 'الأسعار والباقات', en: null },
   { href: '#play', ar: 'العب ضدي', en: 'Play me' },
   { href: '#contact', ar: 'تواصل معي', en: 'Contact' },
 ];
 
 export default function Nav({ lang }: { lang: Lang }) {
   const t = translator(lang);
+  const links = LINKS.filter((l) => l.en !== null || lang === 'ar');
+  const label = (l: { ar: string; en: string | null }) => (l.en ? t(l.ar, l.en) : l.ar);
   const [open, setOpen] = useState(false);
   const [isLight, setIsLight] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -90,9 +93,9 @@ export default function Nav({ lang }: { lang: Lang }) {
               {t('EN', 'AR')}
             </Link>
             <div className="nav-links">
-              {LINKS.map((l) => (
+              {links.map((l) => (
                 <a key={l.href} href={l.href}>
-                  {t(l.ar, l.en)}
+                  {label(l)}
                 </a>
               ))}
             </div>
@@ -144,16 +147,17 @@ export default function Nav({ lang }: { lang: Lang }) {
           ×
         </button>
         <ol>
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 onClick={(e) => {
+                  if (l.href.startsWith('/')) return;
                   e.preventDefault();
                   go(l.href);
                 }}
               >
-                {t(l.ar, l.en)}
+                {label(l)}
               </a>
             </li>
           ))}

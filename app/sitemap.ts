@@ -24,6 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { ar: `${SITE.url}/`, en: `${SITE.url}/en` } },
     },
     {
+      url: `${SITE.url}/pricing`,
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${SITE.url}/cases`,
       lastModified: now,
       changeFrequency: 'monthly',
