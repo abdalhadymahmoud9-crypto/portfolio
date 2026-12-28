@@ -2,6 +2,7 @@ import { SITE, NAME_VARIANTS, KNOWS_ABOUT } from '@/lib/site';
 import type { Lang } from '@/lib/i18n';
 
 const PUBLISHED = [
+  { name: 'E.RS', url: 'https://e-rs.web.app', category: 'EducationalApplication' },
   { name: 'Awwab', url: 'https://awwabapp.web.app', category: 'LifestyleApplication' },
   { name: 'MSLM OS', url: 'https://mslm-os.vercel.app/', category: 'DeveloperApplication' },
   { name: 'Sabil', url: 'https://abdalhady-sabil.vercel.app', category: 'EducationalApplication' },

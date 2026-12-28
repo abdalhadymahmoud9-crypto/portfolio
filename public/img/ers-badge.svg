@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="E.RS">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#190812" stroke="#E82B80" stroke-width="3.2"/>
+  <text x="32" y="33.5" text-anchor="middle" dominant-baseline="middle"
+        font-family="Poppins, Almarai, Arial, Helvetica, sans-serif" font-weight="700">
+    <tspan font-size="13" fill="#F04A94">E.</tspan><tspan font-size="18.5" fill="#FDEFF5">RS</tspan>
+  </text>
+</svg>

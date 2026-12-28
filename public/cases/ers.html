@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-t-ar="E.RS — منصة تعليمية لطلبة البكالوريا" data-t-en="E.RS — a teaching platform for Baccalaureate students">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080A">
+<title>E.RS — منصة تعليمية لطلبة البكالوريا</title>
+<meta name="description" content="A teaching platform for engineer Rahma Sameh's programming courses for Egyptian Baccalaureate students: courses and video lessons, exams with instant grading, results and grades, student, teacher and admin accounts, a Cloudflare Worker and D1 API, on Firebase Hosting.">
+<meta name="keywords" content="E.RS, منصة E.RS, أكاديمية E.RS, كورسات برمجة للبكالوريا, بكالوريا برمجة, المهندسة رحمة سامح, منصة تعليمية مصرية, كورسات برمجة أونلاين, أولى بكالوريا برمجة, تانية بكالوريا برمجة, E.RS platform, programming courses Egypt, Egyptian Baccalaureate programming, Rahma Sameh academy, online programming academy Egypt, Arabic RTL learning platform">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abdalhady Mahmoud">
+<meta property="og:title" content="E.RS — a teaching platform for Baccalaureate students">
+<meta property="og:description" content="Programming courses for Egyptian Baccalaureate students: courses and video lessons, exams with instant grading, results and grades, student, teacher and admin accounts, a Cloudflare Worker and D1 API, on Firebase Hosting.">
+<meta property="og:url" content="https://abdalhady.vercel.app/cases/ers.html">
+<meta property="og:image" content="https://abdalhady.vercel.app/cases/shots/shot-ers.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="index.html" data-en="All case studies">&larr; كل الحالات</a><button id="lang" type="button">EN</button></div>
+
+<p class="eyebrow" data-en="Case study">صفحة حالة</p>
+<h1 data-en="E.RS">E.RS</h1>
+<p class="lede" data-en="A teaching platform for engineer Rahma Sameh: programming courses for first- and second-year Egyptian Baccalaureate students, with the course, the lesson, the exam and the grade in one place, behind student, teacher and admin accounts.">منصة تعليمية للمهندسة رحمة سامح: كورسات برمجة لطلبة أولى وتانية بكالوريا، والكورس والدرس والامتحان والدرجة في مكان واحد، بحسابات طالب ومدرّس وأدمن.</p>
+<ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Cloudflare Workers</li><li>D1</li><li>Firebase Hosting</li></ul>
+<div class="cta"><a class="btn" href="https://e-rs.web.app" target="_blank" rel="noopener" data-en="Open the platform">افتح المنصة</a></div>
+<figure class="shot"><img src="shots/shot-ers.webp" alt="E.RS" loading="lazy"><figcaption data-en="The E.RS homepage in the browser: the hero with a code editor that runs inside the page.">الصفحة الرئيسية لمنصة E.RS في المتصفح: مقدمة الصفحة ومحرر كود بيشتغل جوه الصفحة نفسها.</figcaption></figure>
+<section>
+<h2 data-en="The problem">المشكلة</h2>
+<p data-en="Programming courses for Baccalaureate students end up scattered across group chats, files and separate videos: the student does not know where their grades are, and the teacher marks and answers everyone one by one. What was needed is one place that holds the course, the lesson, the exam, the grade and the follow-up.">كورسات البرمجة لطلبة البكالوريا بتتوزع على جروبات وملفات وفيديوهات متفرقة: الطالب مش عارف درجاته فين، والمدرّسة بتصحح وترد على كل واحد لوحده. المطلوب مكان واحد بيجمع الكورس والدرس والامتحان والدرجة والمتابعة.</p>
+</section>
+<section>
+<h2 data-en="What I built">اللي اتعمل</h2>
+<ul class="plain"><li data-en="Public pages: home, courses, tracks, about, contact and support, in Arabic RTL with a light and a dark mode.">صفحات عامة: الرئيسية والكورسات والمسارات والتعريف والتواصل والدعم، عربي RTL بوضع فاتح ووضع ليلي.</li><li data-en="Three kinds of accounts: student, teacher and admin, with sign-up by phone number.">تلات أنواع حسابات: طالب، مدرّس، وأدمن، والتسجيل بالرقم.</li><li data-en="A student dashboard: their courses and lessons, their results and grades, messages and notes.">لوحة طالب: كورساته ودروسه، ونتائجه ودرجاته، ورسائله وملاحظاته.</li><li data-en="A teacher and admin dashboard: managing courses, lessons, students and results.">لوحة مدرّس وأدمن: إدارة الكورسات والدروس والطلبة والنتائج.</li><li data-en="Exams with instant assessment after every unit.">امتحانات وتقييم فوري بعد كل وحدة.</li><li data-en="Messages and a forum inside every course.">رسائل ومنتدى جوه كل كورس.</li><li data-en="A lesson page with a video player, and courses that are added over time.">صفحة درس بمشغّل فيديو، والكورسات بتتضاف عليها أول بأول.</li></ul>
+</section>
+<section>
+<h2 data-en="One engineering detail">تفصيلة هندسية</h2>
+<p data-en="The interface is one Arabic RTL single-page build on Firebase Hosting, and every request goes through an API on a Cloudflare Worker backed by a D1 database. Secrets such as the Cloudflare token and the Firebase keys stay out of the repo, and the same code is also published as a backup copy on Cloudflare Pages.">الواجهة عربي RTL في صفحة واحدة (SPA) على Firebase Hosting، وكل الطلبات بتعدي على API على Cloudflare Worker وقاعدة D1. الأسرار زي توكن Cloudflare ومفاتيح Firebase بره الريبو، ونفس الكود بيتنشر كنسخة احتياطية على Cloudflare Pages.</p>
+</section>
+<section>
+<h2 data-en="Evidence">الأدلة</h2>
+<ul class="ev"><li data-en="The live build answers 200 and opens straight in the browser, checked 28 December 2026: <a href=&quot;https://e-rs.web.app&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>e-rs.web.app</a>">النسخة الحية بترد ٢٠٠ وتفتح على طول في المتصفح — اتأكدت ٢٨ ديسمبر ٢٠٢٦: <a href="https://e-rs.web.app" target="_blank" rel="noopener">e-rs.web.app</a></li><li data-en="The code is public on GitHub: <a href=&quot;https://github.com/abdalhadymahmoud9-crypto/ers-platform&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>abdalhadymahmoud9-crypto/ers-platform</a>">الكود متاح على GitHub: <a href="https://github.com/abdalhadymahmoud9-crypto/ers-platform" target="_blank" rel="noopener">abdalhadymahmoud9-crypto/ers-platform</a></li><li data-en="The teacher and admin dashboard sits behind a sign-in at /staff/, so it is not open to visitors.">لوحة المدرسين والإدارة على /staff/ ورا تسجيل دخول، يعني مش مفتوحة للزوار.</li></ul>
+<p class="note" data-en="No user count and no measured performance numbers: the platform is live and courses are being added to it, and that is stated as a fact, not as a number.">مفيش عدد مستخدمين ولا أرقام أداء مقاسة هنا: المنصة لايف والكورسات بتتضاف عليها، ودي حقيقة مش رقم.</p>
+</section>
+<section>
+<h2 data-en="Status">الحالة</h2>
+<p data-en="Live at e-rs.web.app, with courses added over time.">لايف على e-rs.web.app، والكورسات بتتنزّل عليها أول بأول.</p>
+</section>
+<footer><span data-en="Abdalhady Mahmoud — front-end developer">عبدالهادي محمود — مطور واجهات أمامية</span><a class="back" href="../" data-en="Portfolio">البروتوفوليو</a></footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('lang');
+  btn.addEventListener('click',function(){
+    var toEn=document.documentElement.lang!=='en';
+    document.documentElement.lang=toEn?'en':'ar';
+    document.documentElement.dir=toEn?'ltr':'rtl';
+    var nodes=document.querySelectorAll('[data-en]');
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(!el.hasAttribute('data-ar')) el.setAttribute('data-ar',el.innerHTML);
+      el.innerHTML=toEn?el.getAttribute('data-en'):el.getAttribute('data-ar');
+    }
+    document.title=toEn?document.documentElement.dataset.tEn:document.documentElement.dataset.tAr;
+    btn.textContent=toEn?'العربية':'EN';
+  });
+})();
+</script>
+</body>
+</html>
