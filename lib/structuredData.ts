@@ -6,7 +6,7 @@ const PUBLISHED = [
   { name: 'Awwab', url: 'https://awwabapp.web.app', category: 'LifestyleApplication' },
   { name: 'MSLM OS', url: 'https://mslm-os.vercel.app/', category: 'DeveloperApplication' },
   { name: 'Sabil', url: 'https://abdalhady-sabil.vercel.app', category: 'EducationalApplication' },
-  { name: 'Hypnagogia', url: 'https://hypnagogia.web.app/', category: 'GameApplication' },
+  { name: 'Hypnagogia', url: 'https://hypnagogia-game.pages.dev/', category: 'GameApplication' },
   { name: 'Chess Studio', url: 'https://abdalhady-chess-studio.vercel.app/', category: 'GameApplication' },
   { name: 'Typing Trainer', url: 'https://abdalhady-typing-trainer.vercel.app/', category: 'EducationalApplication' },
   { name: 'Ledger', url: 'https://abdalhady-ledger.vercel.app/', category: 'FinanceApplication' },
